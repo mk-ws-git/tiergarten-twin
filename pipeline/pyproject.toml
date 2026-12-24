@@ -1,0 +1,48 @@
+[project]
+name = "tiergarten-pipeline"
+version = "1.0.0"
+description = "Download, clip, check and export open geodata for Großer Tiergarten"
+requires-python = ">=3.11"
+dependencies = [
+  "geopandas>=1.0",
+  "mapbox-earcut>=2",
+  "numba>=0.61",
+  "scipy>=1.14",
+  "shapely>=2.0",
+  "pyarrow>=17",
+  "pillow>=11",
+  "fsspec[http]>=2024.6",
+  "rasterio>=1.4",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.17,<0.18"]
+
+[project.scripts]
+tiergarten = "tiergarten.cli:main"
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["tiergarten"]
+
+[tool.ruff]
+line-length = 99   # the most that PEP 8 allows a team to agree on
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F", "I", "N",   # PEP 8: style, imports and names
+  "D",                       # PEP 257: docstrings
+  "ANN", "UP",               # PEP 484 and later: type hints
+  "B", "SIM", "C4",          # likely mistakes and needless code
+]
+ignore = ["B905"]            # zip() here only joins lists of equal length
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]            # the name of a test says what it checks

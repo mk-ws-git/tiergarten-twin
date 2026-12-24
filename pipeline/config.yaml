@@ -1,0 +1,402 @@
+# Every setting that decides WHAT is processed lives here, not in the code.
+area:
+  name: Großer Tiergarten
+  # Study window in lon/lat (west, south, east, north). Slightly larger than the
+  # park so that the map also shows the streets, blocks and water around it.
+  bbox: [13.310, 52.494, 13.400, 52.532]
+  work_crs: EPSG:25833   # ETRS89 / UTM 33N, the CRS of all official Berlin data (metres)
+  web_crs: EPSG:4326     # what GeoJSON requires
+
+overture:
+  base_url: https://overturemaps-us-west-2.s3.amazonaws.com/
+  release: 2026-12-16.0
+  licence: ODbL-1.0
+  attribution: © OpenStreetMap contributors, Overture Maps Foundation
+  # OpenStreetMap relation 7643526, "Großer Tiergarten"
+  boundary_osm_id: r7643526
+  layers:                # our name -> [theme, type]
+    land_use: [base, land_use]
+    land: [base, land]
+    water: [base, water]
+    infrastructure: [base, infrastructure]
+    segment: [transportation, segment]
+    building: [buildings, building]
+
+sentinel2:
+  bucket_url: https://sentinel-cogs.s3.us-west-2.amazonaws.com/
+  tile: 33/U/UU
+  year: 2026
+  months: [5, 6, 7, 8]
+  max_tile_cloud: 20     # percent, for the whole 110 km tile
+  attribution: Contains modified Copernicus Sentinel data 2026
+
+berlin:
+  wfs_url: https://gdi.berlin.de/services/wfs/
+  licence: Datenlizenz Deutschland Zero 2.0
+  attribution: Geoportal Berlin
+  # Features are requested inside this window (EPSG:25833, metres)
+  window: [386300, 5818500, 390300, 5820600]
+  layers:                # our name -> [service, feature type]
+    trees: [baumbestand, "baumbestand:anlagenbaeume"]
+    green_spaces: [gruenanlagen, "gruenanlagen:gruenanlagen"]
+  park_name: Großer Tiergarten   # green space names begin with this
+  trees_revised: 2026-04-09      # from the metadata record
+
+terrain:
+  url: https://gdi.berlin.de/data/dgm1/atom/DGM1_{x}_{y}.zip
+  tiles_x: [384, 386, 388, 390]  # lower left corners in kilometres, 2 km apart
+  tiles_y: [5816, 5818, 5820]
+  revised: 2025-12-18
+  web_zooms: [12, 13, 14]
+
+vegetation_height:
+  url: https://gdi.berlin.de/data/ua_vegetationshoehen_2020/atom/veghoehe_2020.zip
+  file: veg_hoehe_2020_nodata.tif
+  size_mb: 785
+  flown: August 2020
+  # Vegetation this tall counts as canopy. 5 m is also the height in the FAO forest
+  # definition. The build reports 3 m as well, to show how little the choice matters.
+  canopy_from_m: 5
+  compare_from_m: 3
+  wide_window: [384900, 5816900, 392100, 5822100]   # EPSG:25833, for checking building heights against trees
+
+buildings:
+  url: https://gdi.berlin.de/data/a_lod2/atom/LoD2_{x}_{y}.zip
+  tiles_x: [385, 386, 387, 388, 389, 390, 391]   # lower left corners in kilometres, 1 km apart
+  tiles_y: [5817, 5818, 5819, 5820, 5821]
+  revised: 2026-03-26
+  within_m: 700          # distance from the park; more would be slow on phones
+  roof_photo:            # roof colours are read from the aerial photo at 1 m per pixel
+    window: [384900, 5816900, 392100, 5822100]
+    pieces: [2, 2]       # the service limits the size of one picture
+
+scene:                   # the 3D view
+  origin: [388300, 5819400]   # EPSG:25833; positions are stored in metres from here
+  trees_from_m: 5        # estimated trees: only peaks in the 2020 raster at least this high
+  trees_within_m: 250    # and only this far around the park
+
+railway:                 # the Stadtbahn. Places are metres along its axis, offsets are positive to the north
+  surface_url: https://gdi.berlin.de/data/dom/atom/DOM1_{x}_{y}.zip
+  licence: Datenlizenz Deutschland Zero 2.0
+  tiles_x: [386, 388, 390]
+  tiles_y: [5818, 5820]
+  from_x: -2230          # the drawn stretch, in the scene's metres
+  to_x: 2340
+  tracks:                # name -> [use, class in OpenStreetMap, a point on the track]
+    sbahn_north: [sbahn, light_rail, -520, 775.3]
+    sbahn_south: [sbahn, light_rail, -520, 769.7]
+    mainline_north: [mainline, standard_gauge, -520, 765.3]
+    mainline_south: [mainline, standard_gauge, -520, 761.0]
+  axis: mainline_north
+  modern: [3977, 4869]   # steel and concrete around Hauptbahnhof, opened in 2002 and 2006
+  extra_openings:        # streets under the viaduct without a bridge area in OpenStreetMap
+    - [3381, 3389]
+    - [3427, 3435]
+    - [3644, 3652]
+    - [3669, 3677]
+  also_replaced: [DEBE00YYbB00007M]   # its outline in the city model is a false wedge, 20,000 m² wide
+  # Place and size of the station halls, read off the surface model. Eaves and ridge in metres above the rail
+  halls:
+    - {station: Zoologischer Garten, style: glass, from: 814, to: 956, low: -22, high: 16.5, eaves: 15, ridge: 18}
+    - {station: Zoologischer Garten, style: glass, from: 715, to: 878, half: 11, eaves: 6.6, ridge: 9}
+    - {station: Bellevue, style: timber, from: 2774, to: 2864, half: 9.2, eaves: 6, ridge: 10.6}
+    - {station: Hauptbahnhof, style: barrel, from: 4278, to: 4594, low: -21, high: 42.5, eaves: 4, ridge: 18}
+    - {station: Friedrichstraße, style: gable, from: 5788, to: 5936, low: -31, high: 1.5, eaves: 11.5, ridge: 18}
+    - {station: Friedrichstraße, style: gable, from: 5788, to: 5936, low: 2.5, high: 20.5, eaves: 10.5, ridge: 14.5}
+
+aerial:
+  wms_url: https://gdi.berlin.de/services/wms/truedop_2025_sommer
+  layer: truedop_2025_sommer_rgb
+  taken: summer 2025
+  bbox: [13.3285, 52.5070, 13.3800, 52.5215]
+  pictures: 3
+  width_px: 2400         # about 0.5 m per pixel; the original has 0.2 m
+
+shade:                   # modelled shade on one clear summer day
+  day: "2026-06-21"      # the longest day, also the day of the city's climate model
+  hours: [6, 20]         # Berlin clock time; the sun stands about 10 degrees high at both ends
+  # Crowns are taken to start at this share of a tree's height, below that light passes the trunk.
+  # No dataset records it. The build also reports how much two other values would change the result.
+  crown_from: 0.25
+  compare_crown_from: [0, 0.5]
+  tree_colour: "#1d3d5c"
+  building_colour: "#6a3d78"
+  sun_classes:           # hours of direct sun
+    - {below: 2, colour: "#24405e"}
+    - {below: 4, colour: "#5b7f95"}
+    - {below: 7, colour: "#c9cdb0"}
+    - {below: 10, colour: "#f2c75c"}
+    - {below: .inf, colour: "#e07b28"}
+
+heat:
+  around_m: 250          # also show the streets next to the park, for comparison
+  model:                 # climate analysis 2022, a model of a typical hot, cloudless 21 June
+    url: https://gdi.berlin.de/data/ua_klimaanalyse_2022/atom/ua_klimaanalyse_2022.zip
+    file: 2_22_073_ist_2m_14Uhr_tof_rev06.tif
+    limits: [25, 27, 30, 33]
+    colours: ["#2f6f9f", "#8fb8b0", "#f3dc8c", "#ee9a45", "#b93a26"]
+  landsat:               # band 10; ten days from June to August, 2018 to 2021, with a clear sky over the park
+    url: https://storage.googleapis.com/gcp-public-data-landsat/LC08/01/
+    cell_m: 90
+    limits: [-1, 0, 1, 2]
+    colours: ["#2f6f9f", "#8fb8b0", "#f3dc8c", "#ee9a45", "#b93a26"]
+    scenes:
+      - LC08_L1TP_192024_20180614_20180703_01_T1
+      - LC08_L1TP_192024_20180716_20180730_01_T1
+      - LC08_L1TP_193023_20180723_20180731_01_T1
+      - LC08_L1TP_192024_20190617_20190620_01_T1
+      - LC08_L1TP_193023_20190624_20190704_01_T1
+      - LC08_L1TP_193023_20190726_20190801_01_T1
+      - LC08_L1TP_192024_20200603_20200608_01_T1
+      - LC08_L1TP_192024_20200806_20200821_01_T1
+      - LC08_L1TP_193023_20210715_20210721_01_T1
+      - LC08_L1TP_192024_20210724_20210729_01_T1
+
+runoff:                  # where rain would run and gather, from the shape of the ground only
+  cell_m: 2
+  # The limits of the hollow analysis by Berliner Wasserbetriebe (Umweltatlas 02.24, 2026)
+  hollow: {depth_m: 0.2, area_m2: 4, volume_m3: 2, drains_m2: 200, edge_m: 0.05}   # edge_m is ours
+  path_from_m2: 2500     # a path is drawn where at least this much land drains through
+  path_min_m: 10         # shorter pieces are left out
+  # Repeat with random height errors. The city gives +/-15 cm for 95 % of the points on flat,
+  # open ground, so one standard deviation is 7.5 cm. How far neighbouring errors go
+  # together is not published: 5 m is our assumption.
+  runs: 20
+  seed: 1
+  height_sd_m: 0.075
+  error_reach_m: 5
+  path_within_m: 4       # a path counts as found again when it runs this close
+  sure_percent: 80       # "steady" from this share of the runs
+  layers:                # our name -> [service, feature type, sort key]
+    soil_kf: [ua_boden_kf_2020, "ua_boden_kf_2020:wasdur2020", isu_schl5]
+    sealing: [ua_versiegelung_2021, "ua_versiegelung_2021:versieg2021", schluessel]
+  official:              # simulated water depth in cm for 100 mm in one hour, used only to compare
+    url: https://gdi.berlin.de/data/ua_srhk/atom/wasserstand_extrem2022.zip
+    file: starkregen_maxdepth_100mm_be_utm33.tif
+    size_mb: 619
+    wet_from_cm: 10
+
+access:                  # walking times, gentle and paved ways, benches in summer shade
+  # Large streets are left out: people walk on the pavements beside them, which are mapped as ways of their own
+  ways: [footway, path, steps, pedestrian, track, cycleway, living_street, residential, service, unclassified]
+  street_m: 45           # streets up to twice this wide cut through the park without making an edge
+  around_m: 40           # ways this far outside still count, so that crossings connect
+  piece_m: 20            # longest piece of a way with one slope and one colour
+  entrance_m: 25         # crossings of the edge closer than this are one entrance
+  # Limits in percent, lengthwise. DIN 18040-3: up to 3 %, or up to 6 % with a level place to rest every 10 m
+  slope_limits: [3, 6]
+  slope_over_m: 10       # the slope is measured over at least this distance
+  runs: 20               # repeats with random height errors, sized as under "runoff"
+  seed: 1
+  hot_hours: [11, 17]    # a bench is "in shade" if it is at every full hour between these
+  classes:
+    - {label: "Paved, up to 3% slope", colour: "#1b2f8a"}
+    - {label: "Paved, 3 to 6% slope", colour: "#8291e0"}
+    - {label: "Not paved, up to 6% slope", colour: "#c98a1b"}
+    - {label: "Over 6% slope, or steps", colour: "#8f1d3f"}
+    - {label: "Not known", colour: "#8a8d86"}
+
+walks:                   # from the stops around the park to its ponds, gardens and any spot. Ways and slopes as under "access"
+  around_m: 700          # ways and stops up to this far from the park
+  piece_m: 40            # longest piece of a way with one slope and one shade
+  sample_m: 5            # shade is read at points this far apart
+  stop_m: 120            # a stop farther than this from any way is left out
+  hot_hours: [11, 17]    # shade is the share of these full hours, as for the benches
+
+drought:                 # how green the park was in each late summer, compared with the rain
+  summers: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+  from: "07-15"          # late summer, when a dry spell has had time to show
+  to: "08-31"
+  tile: 33/U/UU
+  # Reprocessed by ESA with one method (Collection 1). Its copy lacks the summer of 2022, which comes
+  # from the older archive. Where both archives hold the same processing, their pixels are identical.
+  archive: {url: "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/", folder: sentinel-2-c1-l2a, offset: 1000}
+  older_archive: {url: "https://sentinel-cogs.s3.us-west-2.amazonaws.com/", folder: sentinel-s2-l2a-cogs, offset: 0, summers: [2022]}
+  # Marked as clear, but its near-infrared is too bright over the ponds (haze)
+  leave_out: [S2A_33UUU_20220816_0_L2A]
+  clear_percent: 80      # of the park, after widening clouds and shadows by cloud_edge_cells
+  cloud_edge_cells: 3
+  images_at_least: 2     # clear views a cell needs per summer
+  green_from: 0.5        # cells below this average are paths, roofs or bare ground
+  compare: 3             # the driest and the wettest summers
+  change_from: 0.03      # smaller differences of the index are called "about the same"
+  strong_from: 0.08
+  colours: {strong_less: "#8c510a", less: "#dfa14a", same: "#ece7d8", more: "#6db9ae", strong_more: "#01665e"}
+  rain:
+    url: https://api.brightsky.dev/weather
+    station: "00403"     # Berlin-Dahlem (FU), 7 km away, the nearest station with complete records for all summers
+    station_name: Berlin-Dahlem
+    from: "04-01"        # the growing season
+    to: "08-31"
+  attribution: Contains modified Copernicus Sentinel data 2018 to 2026
+  rain_attribution: Rain from Deutscher Wetterdienst (CC BY 4.0), through Bright Sky
+
+resilience:              # drought tolerance of the registered trees, by species
+  # Scores by Niinemets and Valladares (2006), as republished by Tucker, Maguire and Tupinambá-Simões (2023), CC BY 4.0
+  url: https://zenodo.org/api/records/10218710/files/4-NH_Ts_vs._Td.csv/content
+  # 1 very intolerant, 2 intolerant, 3 moderately tolerant, 4 tolerant, 5 very tolerant.
+  # The limits lie halfway between the names, so each score goes to the nearest name.
+  limits: [2.5, 3.5]
+  compare_limits: [2.25, 2.75]   # how much the result hangs on the lower limit
+  cell_m2: 10000         # one hectare per cell
+  least_trees: 10        # cells with fewer rated trees stay empty
+  first_decade: 1890     # earlier years are counted together
+  postwar: [1949, 1979]  # replanting began on 17 March 1949
+  list_kinds: 10
+
+risk:                    # where losses would matter most: signs per hectare, and shade without the sensitive trees
+  from_percent:          # a sign applies from this value on
+    low: 33              # percent of the scored trees with a low drought tolerance; the park has 24
+    age: 50              # percent of the trees planted within age_span years
+    dry: 10              # percent of the trees on ground that is steadily less green in dry summers
+  compare_from_percent:  # how much the result hangs on these limits: a little stricter, a little looser
+    - {low: 38, age: 55, dry: 15}
+    - {low: 28, age: 45, dry: 8}
+  age_span: 15
+  canopy_from_m: 2       # vegetation from this height on belongs to a tree
+  reach: 2               # canopy belongs to the nearest registered tree within this many crown radii
+  compare_reach: [1.5, 2.5]
+  hours: [11, 17]        # the hot hours, the same as for the benches under "Walking and resting"
+  piece_m: 25            # paths are judged in pieces of about this length
+  path_from_percent: 10  # pieces that lose less shade than this are not shown
+  bench_from_hours: 2
+  hectare_path_m: 100    # a hectare loses shade that matters from this length of path on, or with one bench
+
+since_1953:              # today's trees on ground that was open in the photo of June 1953
+  clear_m: 10            # nothing dark within this distance; the photo is up to 10 m off
+  around_m: 48           # each place is compared with the ground up to this far around it
+  dark_from: 16          # grey levels of 256 darker than the surroundings; set by eye
+  compare_dark_from: [12, 20]
+  least_m2: 15           # smaller dark spots are grain or scratches
+  early_before: 1930     # planted before this, a tree was over 23 years old in the photo and should show
+
+kinds:                   # genera and species of the registered trees
+  most_percent: 90       # how many species make up this share
+  few_trees: 5           # species with no more trees than this count as rare in the register
+  recent_from: 2000      # first planting year that counts as recent
+  water_m: 20            # a trunk this close to mapped water counts as near water
+  cell_m2: 10000         # one hectare per cell
+  least_trees: 10        # cells with fewer trees stay empty
+
+habitats:                # how patches of the same habitat link up, from the habitat map 2024
+  window: [386300, 5818500, 390300, 5820600]
+  layers:                # our name -> [service, feature type, sort key]
+    habitat_areas: [ua_biotoptypen_2024, "ua_biotoptypen_2024:ac_biotoptypen_f", id]
+    habitat_lines: [ua_biotoptypen_2024, "ua_biotoptypen_2024:ab_biotoptypen_l", id]
+    habitat_points: [ua_biotoptypen_2024, "ua_biotoptypen_2024:aa_biotoptypen_p", id]
+  join_m: 2              # areas closer than this are one patch
+  min_area_m2: 100       # smaller leftovers along other types are left out
+  draw_width_m: 2        # strips and points have no recorded width
+  around_m: 100          # patches this close to the park can serve as stepping stones
+  main_roads: [primary, secondary, tertiary]
+  water_barriers: ["0112", "0114"]   # rivers and canals, codes of the habitat map
+  longest_reach_m: 300   # end of the slider on the map
+  compare_reach_m: [20, 50, 100, 150, 200, 300]
+  # Codes from the Berlin list of habitat types; a code stands for everything that begins with it.
+  # reach_m is the default crossing distance. Sources: docs/habitats.md
+  kinds:
+    woodland:            # planted and natural woods, layered stands, woods along water
+      codes: ["08", "073", "0719"]
+      reach_m: 46        # shortest of the longest gaps that woodland birds crossed (goldcrest)
+      on_foot: false
+    meadow:              # meadows, tall herbs, dry and herb-rich wild ground. Not yearly weeds on disturbed soil
+      codes: ["0511", "0514", "0320", "0322", "0324"]
+      reach_m: 150       # advice for small solitary bees
+      on_foot: false
+    meadow_lawn:         # the same, with species-rich park lawn
+      codes: ["0511", "0514", "0320", "0322", "0324", "05161"]
+      reach_m: 150
+      on_foot: false
+    ponds:               # lakes, ponds, reeds and ditches; not the canal and the Spree
+      codes: ["02", "0113"]
+      reach_m: 100       # as far as young newts were caught from their pond
+      on_foot: true
+
+bus_stops:
+  within_m: 700          # as far around the park as the 3D buildings reach
+
+sightings:               # plants, animals and fungi reported on iNaturalist
+  # GBIF republishes the iNaturalist records that others confirmed and whose licence is open
+  url: https://api.gbif.org/v1/
+  dataset: 50c9509d-22c7-4a22-a47d-8c48425ef4a7   # iNaturalist Research-grade Observations, doi 10.15468/ab3s5x
+  inaturalist_url: https://api.inaturalist.org/v1/   # for the sightings that nobody has confirmed yet
+  widest_rank_level: 30  # of those, leave out names wider than a family, such as "Plants"
+  accuracy_m: 100        # records that state a worse accuracy than this are left out
+  names:                 # frequent ones that GBIF's list of common names lacks, or knows only for the genus
+    Astur gentilis: {en: Eurasian Goshawk, de: Habicht}
+    Anas platyrhynchos f. domesticus: {en: Domestic Duck, de: Hausente}
+    Trachemys scripta: {en: Red-eared Slider, de: Rotwangen-Schmuckschildkröte}
+    Symphoricarpos albus: {en: Snowberry, de: Gewöhnliche Schneebeere}
+    Scilla siberica: {en: Siberian Squill, de: Sibirischer Blaustern}
+    Trametes versicolor: {en: Turkeytail, de: Schmetterlingstramete}
+    Xanthoria parietina: {en: Common Orange Lichen, de: Gewöhnliche Gelbflechte}
+    Auricularia auricula-judae: {en: Jelly Ear, de: Judasohr}
+
+wildlife:                # which species are seen in a habitat more often than elsewhere, docs/wildlife.md
+  accuracy_m: 25         # half the park is woodland in small pieces, so a coarser position could not tell
+  near_m: {woodland: 0, meadow: 20, meadow_lawn: 20, ponds: 20}   # water and meadows are watched from beside them
+  plant_cell_m: 50
+  min_records: 8
+  min_people: 4
+  min_places: 5
+  false_finds: 0.05
+  flying: [Aves, Insecta]   # all others go on foot or swim
+  orders:                # wider groups, where single species have too few records
+    Anseriformes: Ducks, geese and swans
+    Passeriformes: Songbirds and crows
+    Piciformes: Woodpeckers
+    Odonata: Dragonflies and damselflies
+    Lepidoptera: Butterflies and moths
+    Hymenoptera: Bees, wasps and ants
+    Coleoptera: Beetles
+    Hemiptera: True bugs
+    Diptera: Flies
+    Isopoda: Woodlice
+    Araneae: Spiders
+
+phenology:               # when birds come and plants flower, docs/wildlife.md
+  place_id: 29472        # Berlin on iNaturalist
+  min_birds: 40
+  min_flowers: 25
+  middle_birds: 0.9      # the season holds this part of the reports, the rest are early and late ones
+  middle_flowers: 0.8
+  hardly: 0.03           # below this part of a year's reports a bird counts as away
+  winter_weeks: [49, 50, 51, 52, 1, 2, 3, 4, 5, 6, 7]
+  summer_weeks: [22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+lamps:                   # posts from the city's lighting register "Öffentliche Beleuchtung"
+  layers:
+    lamps: [beleuchtung, "beleuchtung:beleuchtung", id]
+  downloaded: 2026-12-24
+  # Symbol number in the register -> [our design, name on the map]. Switch boxes, floodlights in the ground,
+  # light strips and lamps on walls or wires are left out, because they have no post
+  types:
+    1001: [top, Electric lamp]
+    1003: [top, Lamp on top of a post]
+    1004: [side, Lamp at the side of a post]
+    1005: [arm, Lamp on a bracket]
+    1006: [twin, Lamp with two arms]
+    1007: [twin, Lamp with two arms]
+    1008: [triple, Lamp with three arms]
+    1009: [quad, Lamp with four arms]
+    1010: [top, Lamp of a special form]
+    1015: [top, Lamp post]
+    1052: [gas, Gas lamp on top of a post]
+    1053: [gas_arm, Hanging gas lamp]
+    1055: [gas, Gas lamp of a special form]
+  # The twin lamps of 1939 on the East-West Axis. East of this easting (EPSG:25833) the street has other lamps
+  axis: {street: Straße des 17. Juni, west_of: 387100, kind: "Twin lamp of the East-West Axis, design Albert Speer"}
+  apart_m: 6             # a lamp in OpenStreetMap this close to one in the register is the same lamp
+  streets: [motorway, trunk, primary, secondary, tertiary, residential, unclassified, living_street]
+  street_m: 14           # lamps this close to the middle of a street belong to it
+  # Usual heights [beside a path, beside a street]. No dataset records them. The axis is estimated from shadows in the aerial photo
+  heights_m:
+    top: [4, 5]
+    side: [5, 7]
+    arm: [5, 8]
+    twin: [6, 9]
+    triple: [9, 9]
+    quad: [9, 9]
+    gas: [3.8, 3.8]
+    gas_arm: [5, 5]
+    axis: [7.5, 7.5]
