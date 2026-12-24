@@ -1,0 +1,19 @@
+.around-date { margin: 4px 0 8px; }
+.around-date .layer b { margin: 0; font-size: inherit; }
+.around-date .choices { margin-top: 4px; }
+.in-season h3 { margin-top: 14px; }
+.habitat-species { margin-top: 14px; scroll-margin-top: 48px; }
+.habitat-species h4 { margin: 14px 0 4px; font: 500 18px/1.2 var(--serif); }
+.habitat-species p { margin: 4px 0 8px; font-size: 14.5px; }
+.habitat-species p.note, .habitat-species details p { font-size: 13.5px; }
+.wider { margin: 0 0 8px; padding: 0; list-style: none; }
+.wider li { display: flex; align-items: center; gap: 10px; padding: 4px 0; line-height: 1.25; }
+.wider small { display: block; color: var(--soft); font-size: 13px; }
+.gap-species div { display: block; }
+.gap-species dd { text-align: left; }
+.sightingsbar .around-date { margin: 6px 4px 0 0; padding-top: 4px; border-top: 1px solid #1f3d2b2e; }
+@media (max-width: 760px) {
+  .around-date .layer, .around-date .choices button { min-height: 40px; }
+  /* With the slider open, the park has to stay in sight below the bar */
+  .sightingsbar .choices, .sightingsbar:has(.track) .keys { display: none; }
+}

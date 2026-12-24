@@ -1,0 +1,75 @@
+.sightings .layer b { margin-left: auto; font-weight: 600; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.time-range { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; margin: 4px 0 8px; }
+.time-range select { min-height: 38px; }
+.time-range .time-dates, .time-range .note { grid-column: 1 / -1; margin: 0; }
+.time-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.time-dates label { min-width: 0; color: var(--soft); font-size: 13.5px; }
+.time-dates input { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; margin-top: 2px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--round); background: var(--field); color: var(--ink); font: inherit; font-size: 14px; }
+.sightings-group { display: flex; align-items: center; gap: 10px; }
+.sightings-group .layer { flex: 1; }
+.sightings-group .link { flex: none; min-width: 82px; min-height: 36px; font-size: 13.5px; text-align: right; }
+.sightings .row { display: flex; gap: 8px; margin-bottom: 8px; }
+#sightings-search, #find { box-sizing: border-box; width: 100%; height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--round); background: var(--field); color: inherit; font: inherit; }
+.sightings details { color: var(--soft); font-size: 13.5px; }
+.sightings summary { cursor: pointer; }
+.sightings details p { margin: 6px 0; }
+.sighting figure { margin: 10px 0 0; }
+/* The height is set before the photo arrives, so that nothing jumps */
+.sighting img { display: block; width: 100%; height: 190px; border-radius: var(--round); background: #1e262014; object-fit: cover; }
+.sighting figcaption { margin-top: 4px; color: var(--soft); font-size: 12.5px; overflow-wrap: anywhere; }
+.sighting .pin-credit { margin: 4px 0 0; font-size: 12.5px; }
+.sighting-turn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 14px; }
+@media (max-width: 760px) {
+  .time-dates input, .time-range select { min-height: 44px; font-size: 16px; }   /* Safari zooms the page into smaller fields */
+  .sighting img { height: 150px; }
+  .sighting-turn .quiet { min-height: 40px; }
+}
+.whole { white-space: nowrap; }
+.sighting .sighting-bare { margin: 10px 0 0; }
+i.ring { border: 3px solid #5b655d; background: #fff; }
+.sightings-open { margin-top: 6px; }
+.unsure { margin: 10px 0 0; font-size: 14px; }
+.unsure b { margin-right: 6px; padding: 1px 7px; border-radius: 8px; background: #f2c14e; color: #2a1d00; font-weight: 600; font-size: 13px; }
+.sighting .link { text-align: left; font-size: 14px; }
+
+/* Finding a species, and the sightings of one */
+.kind-search label { display: block; margin: 8px 0 4px; font-weight: 600; }
+.sightings h3 { margin: 10px 0 2px; }
+.sightings h3 small, .kind-list small { display: block; color: var(--soft); font-weight: 400; font-size: 13px; }
+.kind-search h3 { color: var(--soft); font-weight: 400; font-size: 13.5px; }
+.kind-list { margin: 0 -8px 8px; padding: 0; list-style: none; }
+.kind-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 3px 8px; border: 0; border-radius: var(--round); background: none; text-align: left; line-height: 1.25; }
+.kind-list button:hover { background: var(--hover); }
+.kind-list button[aria-current="true"] { background: #0b57d014; color: var(--link); }
+.kind-list span { flex: 1; min-width: 0; }
+.kind-list b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.one-kind > .link { min-height: 36px; }
+.one-kind .row { margin-top: 8px; }
+.one-kind h3 { margin-top: 0; font: 500 22px/1.15 var(--serif); }
+.one-kind h3 small { margin-top: 2px; font-family: var(--sans); }
+
+/* The bar on the map: a key to the colours that also switches them */
+.sightingsbar { position: absolute; z-index: 1; top: var(--edge); left: var(--edge); width: min(330px, calc(100% - 52px - 3 * var(--edge))); padding: 8px 8px 10px 12px; }
+.sightingsbar header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sightingsbar strong { display: flex; align-items: center; gap: 6px; min-width: 0; font: 500 19px/1.15 var(--serif); }
+.sightingsbar .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+#find-species { flex: 1; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: var(--field); color: var(--soft); font-weight: 400; }
+#find-species .icon { width: 18px; height: 18px; }
+.keys { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.keys button { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px 0 5px; border: 0; border-radius: 16px; background: #1f3d2b12; font-size: 13px; }
+.keys button[aria-pressed="false"] { background: none; color: var(--soft); text-decoration: line-through; }
+.keys button[aria-pressed="false"] i { opacity: .3; }
+/* The message about the dark stands there at first */
+@media (min-width: 761px) { .stage:has(.sightingsbar) .dark { top: calc(var(--edge) + 128px); } }
+@media (min-width: 761px) { .stage:has(.info) .sightingsbar { width: min(330px, calc(100% - 296px - 3 * var(--edge))); } }
+/* Between two open panels there is no room for it beside the camera controls */
+@media (min-width: 761px) and (max-width: 1400px) { .stage:has(.side):has(.info) .timebar { display: none; } }
+@media (max-width: 760px) {
+  #sightings-search, #find { height: 46px; font-size: 16px; }   /* Safari zooms the page into smaller fields */
+  .sightingsbar .quiet, .sightingsbar .solid { min-height: 40px; }
+  .keys button { min-height: 36px; }
+  .stage:has(.side) .sightingsbar, .stage:has(.info) .sightingsbar { display: none; }
+  /* The results stay in sight above the keyboard */
+  .side:has(.typed) { height: calc(100% - 8px); max-height: none; }
+}
+@media (max-width: 380px) { .menu button { font-size: 10.5px; } }
