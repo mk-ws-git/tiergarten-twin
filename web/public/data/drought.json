@@ -1,0 +1,144 @@
+{
+ "corners": [
+  [
+   13.324100611056105,
+   52.524447727551006
+  ],
+  [
+   13.383726031704493,
+   52.524447727551006
+  ],
+  [
+   13.383726031704493,
+   52.50475648292773
+  ],
+  [
+   13.324100611056105,
+   52.50475648292773
+  ]
+ ],
+ "season": [
+  "07-15",
+  "08-31"
+ ],
+ "change_from": 0.03,
+ "strong_from": 0.08,
+ "rain_station": "Berlin-Dahlem",
+ "dry": [
+  2018,
+  2020,
+  2022
+ ],
+ "wet": [
+  2021,
+  2023,
+  2026
+ ],
+ "compared": {
+  "lawn": {
+   "area_ha": 16.0,
+   "less_percent": 30.0,
+   "more_percent": 0.3,
+   "usual_percent": 1.2,
+   "as_large_percent": 3.0,
+   "moisture_less_percent": 30.5,
+   "rain_link_r": 0.69
+  },
+  "wood": {
+   "area_ha": 58.1,
+   "less_percent": 2.0,
+   "more_percent": 0.6,
+   "usual_percent": 0.5,
+   "as_large_percent": 12.7,
+   "moisture_less_percent": 5.1,
+   "rain_link_r": -0.06
+  }
+ },
+ "park_less_percent": 9.1,
+ "park_strong_percent": 4.6,
+ "summers": [
+  {
+   "year": 2018,
+   "rain_mm": 145,
+   "images": 5,
+   "lawn": -0.021,
+   "wood": 0.004,
+   "less_percent": 14.6,
+   "more_percent": 6.8
+  },
+  {
+   "year": 2019,
+   "rain_mm": 204,
+   "images": 7,
+   "lawn": 0.012,
+   "wood": -0.009,
+   "less_percent": 12.3,
+   "more_percent": 6.7
+  },
+  {
+   "year": 2020,
+   "rain_mm": 186,
+   "images": 7,
+   "lawn": -0.04,
+   "wood": 0.021,
+   "less_percent": 11.9,
+   "more_percent": 14.7
+  },
+  {
+   "year": 2021,
+   "rain_mm": 292,
+   "images": 4,
+   "lawn": 0.032,
+   "wood": 0.005,
+   "less_percent": 7.2,
+   "more_percent": 15.0
+  },
+  {
+   "year": 2022,
+   "rain_mm": 154,
+   "images": 5,
+   "lawn": -0.047,
+   "wood": -0.011,
+   "less_percent": 22.2,
+   "more_percent": 1.1
+  },
+  {
+   "year": 2023,
+   "rain_mm": 295,
+   "images": 7,
+   "lawn": 0.041,
+   "wood": -0.006,
+   "less_percent": 1.9,
+   "more_percent": 13.5
+  },
+  {
+   "year": 2024,
+   "rain_mm": 242,
+   "images": 6,
+   "lawn": 0.018,
+   "wood": 0.005,
+   "less_percent": 3.0,
+   "more_percent": 9.5
+  },
+  {
+   "year": 2025,
+   "rain_mm": 204,
+   "images": 5,
+   "lawn": 0.037,
+   "wood": 0.001,
+   "less_percent": 2.2,
+   "more_percent": 14.4
+  },
+  {
+   "year": 2026,
+   "rain_mm": 280,
+   "images": 8,
+   "lawn": 0.0,
+   "wood": 0.002,
+   "less_percent": 6.5,
+   "more_percent": 7.5
+  }
+ ],
+ "attribution": "Contains modified Copernicus Sentinel data 2018 to 2026",
+ "rain_attribution": "Rain from Deutscher Wetterdienst (CC BY 4.0), through Bright Sky"
+}

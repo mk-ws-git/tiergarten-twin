@@ -1,0 +1,171 @@
+{
+ "methods": [
+  {
+   "method": "Read from aerial photos, 2023",
+   "percent": 1.9
+  },
+  {
+   "method": "Mapped on site, 2025",
+   "percent": 9.1
+  },
+  {
+   "method": "Mapped on site 2003 to 2013, checked on aerial photos of 2023",
+   "percent": 89.0
+  }
+ ],
+ "kinds": {
+  "woodland": {
+   "reach_m": 46,
+   "patches": 70,
+   "area_ha": 99.6,
+   "tried": [
+    {
+     "reach_m": 20,
+     "groups": 29,
+     "largest_percent": 51.8
+    },
+    {
+     "reach_m": 46,
+     "groups": 3,
+     "largest_percent": 99.7
+    },
+    {
+     "reach_m": 50,
+     "groups": 3,
+     "largest_percent": 99.7
+    },
+    {
+     "reach_m": 100,
+     "groups": 1,
+     "largest_percent": 100.0
+    },
+    {
+     "reach_m": 150,
+     "groups": 1,
+     "largest_percent": 100.0
+    },
+    {
+     "reach_m": 200,
+     "groups": 1,
+     "largest_percent": 100.0
+    },
+    {
+     "reach_m": 300,
+     "groups": 1,
+     "largest_percent": 100.0
+    }
+   ]
+  },
+  "meadow": {
+   "reach_m": 150,
+   "patches": 56,
+   "area_ha": 2.1,
+   "tried": [
+    {
+     "reach_m": 20,
+     "groups": 47,
+     "largest_percent": 10.8
+    },
+    {
+     "reach_m": 50,
+     "groups": 33,
+     "largest_percent": 14.8
+    },
+    {
+     "reach_m": 100,
+     "groups": 14,
+     "largest_percent": 39.0
+    },
+    {
+     "reach_m": 150,
+     "groups": 9,
+     "largest_percent": 73.6
+    },
+    {
+     "reach_m": 200,
+     "groups": 6,
+     "largest_percent": 79.7
+    },
+    {
+     "reach_m": 300,
+     "groups": 2,
+     "largest_percent": 100.0
+    }
+   ]
+  },
+  "meadow_lawn": {
+   "reach_m": 150,
+   "patches": 134,
+   "area_ha": 15.5,
+   "tried": [
+    {
+     "reach_m": 20,
+     "groups": 87,
+     "largest_percent": 10.7
+    },
+    {
+     "reach_m": 50,
+     "groups": 34,
+     "largest_percent": 13.4
+    },
+    {
+     "reach_m": 100,
+     "groups": 4,
+     "largest_percent": 84.8
+    },
+    {
+     "reach_m": 150,
+     "groups": 1,
+     "largest_percent": 100.0
+    },
+    {
+     "reach_m": 200,
+     "groups": 1,
+     "largest_percent": 100.0
+    },
+    {
+     "reach_m": 300,
+     "groups": 1,
+     "largest_percent": 100.0
+    }
+   ]
+  },
+  "ponds": {
+   "reach_m": 100,
+   "patches": 16,
+   "area_ha": 10.5,
+   "tried": [
+    {
+     "reach_m": 20,
+     "groups": 11,
+     "largest_percent": 39.1
+    },
+    {
+     "reach_m": 50,
+     "groups": 8,
+     "largest_percent": 54.9
+    },
+    {
+     "reach_m": 100,
+     "groups": 8,
+     "largest_percent": 54.9
+    },
+    {
+     "reach_m": 150,
+     "groups": 8,
+     "largest_percent": 54.9
+    },
+    {
+     "reach_m": 200,
+     "groups": 8,
+     "largest_percent": 54.9
+    },
+    {
+     "reach_m": 300,
+     "groups": 7,
+     "largest_percent": 54.9
+    }
+   ]
+  }
+ }
+}

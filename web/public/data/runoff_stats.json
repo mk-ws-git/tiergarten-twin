@@ -1,0 +1,45 @@
+{
+  "hollows": 159,
+  "hollows_sure": 93,
+  "hollow_percent": 17.5,
+  "ends_percent": {
+    "hollow": 67,
+    "water": 33,
+    "beyond": 0
+  },
+  "spill_from_100_mm": 146,
+  "path_km": 7.6,
+  "path_agree_percent": 41,
+  "official": {
+    "from_cm": 10,
+    "hollows_percent": 89,
+    "sure_hollows_percent": 88,
+    "park_percent": 32
+  },
+  "ground": {
+    "soil_blocks": 18,
+    "soil_ha": 168.8,
+    "soaks_mm_h": [
+      104,
+      104
+    ],
+    "sealed_blocks": 18,
+    "sealed_percent": 3.3
+  },
+  "model": {
+    "cell_m": 2,
+    "runs": 20,
+    "sure_percent": 80,
+    "path_from_m2": 2500,
+    "path_within_m": 4,
+    "height_error_cm": 15,
+    "hollow": {
+      "depth_m": 0.2,
+      "area_m2": 4,
+      "volume_m3": 2,
+      "drains_m2": 200,
+      "edge_m": 0.05
+    }
+  },
+  "terrain_revised": "2025-12-18"
+}
