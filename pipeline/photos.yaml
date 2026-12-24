@@ -1,0 +1,408 @@
+# Old photographs taken on the ground, and what places each of them.
+#
+# points: known points of a building, in its own frame (metres), and where the photo shows them:
+#   [x, y, height, percent from the left, percent from the top]. null means unknown or hidden.
+#   In frames with a turn, x runs along the building's front to the north and y towards the park.
+# usual: what is known without the photo, as [value, spread]: a standing person's eyes, the lens of the time.
+# camera: upright (on a stand, the lens shifted to look up) or tilted (held in the hands).
+# season: the day of the year for the trees in the map's view; read from the date or from the leaves in the photo.
+# basis: solved (the points alone fix the spot) or estimated (it also rests on something assumed, see `how`).
+
+frames:
+  scene: {at: [0, 0], turn: 0}
+  gate: {at: [1617.85, 298.7], turn: 95}
+  reichstag: {at: [1517.71, 559.53], turn: 88.328}
+  old_column: {at: [1248.5, 568.9], turn: 0}
+  wagner: {at: [527.6, -366.1], turn: 4}
+photos:
+- id: y1860
+  name: 1860ca Brandenburger Tor.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/1860ca_Brandenburger_Tor.jpg/1280px-1860ca_Brandenburger_Tor.jpg
+  author: unknown
+  licence: Public domain
+  title: The gate from the park
+  date: About 1860
+  year: 1860
+  shows: The Brandenburg Gate from the west, still part of the city’s customs wall.
+  changed: The wall came down soon after, and in 1867 and 1868 the gate got the open halls that stand beside it today.
+  season: {day: 95}
+  of: [1617.85, 298.7]
+  basis: solved
+  how: It follows from columns and cornices of the gate, whose true positions are known.
+  today: gate_2011
+  camera: upright
+  usual: {eye: [1.7, 0.4], fov: [45, 15], roll: [0, 3]}
+  start: {x: 1580, y: 290, heading: 90, slope: 0.1}
+  points:
+    gate:
+    - [15.25, 4.55, 0, 20.0, 84.6]
+    - [-3.79, 4.55, 0, 58.5, 85.3]
+    - [15.25, 4.55, 13.5, 20.2, 49.6]
+    - [9.52, 4.55, 13.5, 31.8, 49.6]
+    - [3.79, 4.55, 13.5, 43.1, 49.5]
+    - [16.95, 6.4, 16.95, 16.1, 40.5]
+    - [15.65, 4.7, 19.78, 18.4, 32.4]
+    - [5.05, 5.7, 20.3, 40.7, 31.6]
+    - [-5.05, 5.7, 20.3, 60.8, 31.6]
+    - [14.385, -4.55, null, 24.4, null]
+    - [8.655, -4.55, null, 35.0, null]
+    - [2.925, -4.55, null, 45.9, null]
+    - [10.385, 4.55, null, 30.0, null]
+    - [4.655, 4.55, null, 41.5, null]
+    - [-2.925, 4.55, null, 56.7, null]
+- id: y1879
+  name: Wrangelbrunnen, Berlin 1879.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Wrangelbrunnen%2C_Berlin_1879.jpg/1280px-Wrangelbrunnen%2C_Berlin_1879.jpg
+  author: Photographische Gesellschaft
+  licence: Public domain
+  title: Kemperplatz and the Siegesallee
+  date: '1879'
+  year: 1879
+  shows: The Wrangel fountain on Kemperplatz. Behind it the Siegesallee runs north to the Victory Column.
+  changed: The fountain moved to Kreuzberg in 1902, the column to the Großer Stern in 1938 and 1939. The avenue is a footpath now, and it ends behind the Soviet memorial.
+  season: {day: 200}
+  of: [1202, -243]
+  basis: estimated
+  how: The size of the Victory Column gives the distance. Where the fountain stood was read from the 1910 map, and the few metres between it and the camera were assumed.
+  today: siegesallee_2003
+  camera: upright
+  usual: {x: [1202, 10], y: [-265, 12], eye: [1.7, 0.4], fov: [48, 15]}
+  start: {heading: 5, slope: 0.2}
+  points:
+    old_column:
+    - [0, 0, 60.5, 35.2, 63.1]
+    - [0, 0, 0, 35.2, 74.0]
+    scene:
+    - [1202, -243, null, 49.7, null]
+- id: y1880
+  name: Königsplatz Berlin, um 1880.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/K%C3%B6nigsplatz_Berlin%2C_um_1880.jpg/1280px-K%C3%B6nigsplatz_Berlin%2C_um_1880.jpg
+  author: Hermann Rückwardt
+  licence: Public domain
+  title: From the Victory Column, before the Reichstag
+  date: About 1880
+  year: 1880
+  shows: Königsplatz from the platform of the Victory Column, with Palais Raczynski in the middle and the Brandenburg Gate on the right.
+  changed: The palace was pulled down in the 1880s for the Reichstag. The column stood here until 1938, so today this view hangs in the air, 45 m above the lawn.
+  season: {day: 200}
+  of: [1468, 561]
+  basis: solved
+  how: The platform’s place comes from the 1910 map, the direction from the gate.
+  camera: upright
+  usual: {x: [1248.5, 3], y: [568.9, 3], eye: [45.4, 1.5], fov: [48, 15]}
+  start: {heading: 100, slope: 0.1}
+  points:
+    gate:
+    - [15.65, 4.7, 19.78, 88.0, 49.2]
+    - [-15.65, 4.7, 19.78, 93.8, 49.3]
+    - [0, 5.7, 20.3, 90.9, 48.4]
+    - [15.25, 4.55, 13.5, 88.3, 51.1]
+    - [-15.25, 4.55, 13.5, 93.5, 51.1]
+    reichstag:
+    - [0, 0, null, 37.6, null]
+- id: y1900
+  name: Berlin Reichstag mit Bismarck Denkmal um 1900.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Berlin_Reichstag_mit_Bismarck_Denkmal_um_1900.jpg/1280px-Berlin_Reichstag_mit_Bismarck_Denkmal_um_1900.jpg
+  author: unknown
+  licence: Public domain
+  title: The Reichstag from the Victory Column
+  date: 1901 to 1904
+  year: 1901
+  shows: 'The same platform twenty years later: the Reichstag with its first dome, and the Bismarck Memorial in front.'
+  changed: The memorial moved to the Großer Stern in 1938. The first dome was lost after the war, and the glass one opened in 1999.
+  season: {day: 200}
+  of: [1468, 561]
+  basis: solved
+  how: It follows from corners of the Reichstag, whose true positions are known.
+  today: reichstag_2023
+  camera: upright
+  usual: {eye: [45.4, 3], fov: [48, 15]}
+  start: {x: 1240, y: 565, heading: 92, slope: -0.1}
+  points:
+    reichstag:
+    - [63.2, 49.4, 0, 20.6, 59.7]
+    - [50.7, 49.4, 0, 26.6, 59.7]
+    - [-50.7, 49.4, 0, 76.6, 60.1]
+    - [-63.2, 49.4, 0, 83.0, 60.1]
+    - [16.1, 48.3, 0, 43.9, null]
+    - [-15.9, 48.3, 0, 59.9, null]
+    - [50.8, -44.4, null, 34.3, null]
+    - [-50.8, -44.4, null, 69.3, null]
+- id: y1904
+  name: Berlin Richard Wagner Denkmal 1904.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Berlin_Richard_Wagner_Denkmal_1904.jpg/1280px-Berlin_Richard_Wagner_Denkmal_1904.jpg
+  author: unknown
+  licence: Public domain
+  title: The Richard Wagner Memorial
+  date: About 1904
+  year: 1904
+  shows: The memorial on Tiergartenstraße soon after it was unveiled in 1903, under old trees.
+  changed: Since 1987 a glass roof has kept the rain off the marble.
+  season: {day: 200}
+  of: [527.6, -366.1]
+  basis: estimated
+  how: Placed by the marble steps and the seated figure. Their sizes in the map were themselves read from photographs, and a usual lens was assumed.
+  today: wagner_2019
+  at_least_m: 10
+  camera: upright
+  usual: {eye: [1.6, 0.4], fov: [35, 3]}
+  start: {x: 520, y: -380, heading: 20, slope: 0.1}
+  points:
+    wagner:
+    - [-3.6, -3.6, 0, 23.6, 84.4]
+    - [3.6, -3.6, 0, 78.2, 83.5]
+    - [0, 0.35, 6.55, 42.6, 15.1]
+- id: y1933
+  name: Bundesarchiv Bild 102-15302, Berlin, Siegesallee im Schnee.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Bundesarchiv_Bild_102-15302%2C_Berlin%2C_Siegesallee_im_Schnee.jpg/500px-Bundesarchiv_Bild_102-15302%2C_Berlin%2C_Siegesallee_im_Schnee.jpg
+  author: unknown, Bundesarchiv, Bild 102-15302
+  licence: CC BY-SA 3.0 DE
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+  title: Siegesallee in the snow
+  date: December 1933
+  year: 1933
+  shows: The Siegesallee, looking north to the Victory Column. One of its marble rulers stands on the right.
+  changed: The statues and the column were moved in 1938. Since 1945 the Soviet memorial has stood across the avenue, and the rest of it is a path through the woods.
+  season: {day: 355, snow: true}
+  of: [1248.5, 568.9]
+  basis: estimated
+  how: The line of the avenue is known from the 1910 map. How far the camera stood from the column depends on its lens, and a usual one was assumed.
+  today: siegesallee_2003
+  camera: upright
+  usual: {x: [1234, 6], eye: [1.7, 0.3], fov: [48, 6]}
+  start: {y: 285, heading: 8, slope: 0.2}
+  points: {old_column: [[0, 0, 60.5, 31.1, 35.6], [0, 0, 0, 30.8, 69.9]]}
+- id: y1936
+  name: Bundesarchiv B 145 Bild-P017193, Berlin, Olympiade, Charlottenburger Chaussee.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bundesarchiv_B_145_Bild-P017193%2C_Berlin%2C_Olympiade%2C_Charlottenburger_Chaussee.jpg/500px-Bundesarchiv_B_145_Bild-P017193%2C_Berlin%2C_Olympiade%2C_Charlottenburger_Chaussee.jpg
+  author: unknown, Bundesarchiv, B 145 Bild-P017193
+  licence: CC BY-SA 3.0 DE
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+  title: Traffic at the gate, Olympic summer
+  date: August 1936
+  year: 1936
+  shows: Charlottenburger Chaussee from the Brandenburg Gate during the Olympic Games, with trees close to a narrow road.
+  changed: Two years later the road was made about twice as wide. It is called Straße des 17. Juni now, and no cars have passed through the gate since 2002.
+  season: {day: 220}
+  of: [1400, 281]
+  basis: estimated
+  how: Taken from the roof of the north hall, right beside a column of the gate, which is on the left. A usual lens was assumed.
+  at_least_m: 10
+  camera: tilted
+  usual: {x: [1613.2, 1], y: [315.4, 1], eye: [11.5, 1], fov: [48, 8]}
+  start: {heading: 260, slope: -0.2}
+  points:
+    scene:
+    - [-180, 148.6, 10, 60.0, 30.0]
+- id: y1938
+  name: Berlin- Ost West-Achse vom Brandenburger Tor - LABW - Staatsarchiv Freiburg W 134 Nr. 013167a.jpeg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Berlin-_Ost_West-Achse_vom_Brandenburger_Tor_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._013167a.jpeg/1280px-Berlin-_Ost_West-Achse_vom_Brandenburger_Tor_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._013167a.jpeg
+  author: Willy Pragher, Landesarchiv Baden-Württemberg, Staatsarchiv Freiburg W 134 Nr. 013167a
+  licence: CC BY 4.0
+  licence_url: https://creativecommons.org/licenses/by/4.0
+  title: Widening the road through the park
+  date: 30 April 1938
+  year: 1938
+  shows: The view west from the top of the gate, while the second carriageway of the East-West Axis was being built. The trees beside the road are already gone.
+  changed: The road kept this width. The Victory Column has stood at its far end since 1939.
+  season: {day: 120}
+  of: [1400, 281]
+  basis: estimated
+  how: Taken from the roof of the gate, as its title says. The direction is that of the road, and a usual lens was assumed.
+  at_least_m: 10
+  camera: tilted
+  usual: {x: [1614, 3], y: [298, 5], eye: [21.5, 1], fov: [48, 8]}
+  start: {heading: 262, slope: -0.4}
+  points:
+    scene:
+    - [-180, 148.6, 21.5, 57.2, 4.5]
+- id: y1945
+  name: Germany Under Allied Occupation BU8974.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Germany_Under_Allied_Occupation_BU8974.jpg/960px-Germany_Under_Allied_Occupation_BU8974.jpg
+  author: Sergeant C. H. Hewitt, No 5 Army Film and Photographic Unit, Imperial War Museums BU 8974
+  licence: Public domain
+  title: A canteen at the damaged gate
+  date: July 1945
+  year: 1945
+  shows: British soldiers queue at a mobile canteen. The gate is full of holes and its Quadriga is a wreck.
+  changed: The gate was repaired by 1957, and a copy of the Quadriga put on top in 1958.
+  season: {day: 195}
+  of: [1617.85, 298.7]
+  basis: solved
+  how: It follows from corners of the gate and of its south hall, whose true positions are known.
+  camera: tilted
+  usual: {eye: [1.6, 0.6], fov: [40, 15], roll: [0, 3]}
+  start: {x: 1560, y: 260, heading: 50, slope: 0.1}
+  points:
+    gate:
+    - [16.95, 6.4, 16.95, 14.5, 48.3]
+    - [-16.95, 6.4, 16.95, 45.9, 41.8]
+    - [-16.95, -6.4, 16.95, 61.7, 44.1]
+    - [15.65, 4.7, 19.78, 18.0, 44.1]
+    - [-15.65, 4.7, 19.78, 47.8, 36.9]
+    - [-15.65, -4.7, 19.78, 58.4, 38.7]
+    - [-32.3, 5.4, 9.4, 70.8, 52.2]
+    - [-32.3, -5.3, 9.4, 84.5, 54.2]
+    - [-32.3, 0, 10.8, 78.2, 49.8]
+    - [-15.25, 4.55, 0, 45.6, 71.5]
+    - [15.25, 4.55, 0, 17.2, 70.6]
+- id: y1946
+  name: Bundesarchiv Bild 183-V00397, Berlin, zerstörter Reichstag.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Bundesarchiv_Bild_183-V00397%2C_Berlin%2C_zerst%C3%B6rter_Reichstag.jpg/500px-Bundesarchiv_Bild_183-V00397%2C_Berlin%2C_zerst%C3%B6rter_Reichstag.jpg
+  author: unknown, Bundesarchiv, Bild 183-V00397
+  licence: CC BY-SA 3.0 DE
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+  crop: [0, 0, 100, 94.6]
+  title: The ruined Reichstag
+  date: July 1946
+  year: 1946
+  shows: The Reichstag a year after the war, burnt out, with the bare ribs of its dome.
+  changed: What was left of the dome was blown up in 1954. The building was restored by 1973 and has been the seat of parliament since 1999.
+  season: {day: 195}
+  of: [1468, 561]
+  basis: solved
+  how: It follows from corners and windows of the Reichstag, whose true positions are known.
+  today: reichstag_2021
+  camera: upright
+  usual: {eye: [1.7, 0.6], fov: [48, 15]}
+  start: {x: 1400, y: 480, heading: 60, slope: 0.1}
+  points:
+    reichstag:
+    - [68.7, 43.9, 0, 11.0, 64.5]
+    - [45.1, 45.6, null, 20.3, null]
+    - [22.35, 45.6, null, 31.0, null]
+    - [16.1, 48.3, null, 33.0, null]
+    - [0, 0, null, 52.4, null]
+    - [-22.35, 45.6, null, 54.5, null]
+    - [-45.1, 45.6, null, 69.0, null]
+    - [-68.7, 43.9, null, 87.0, null]
+    - [-50.7, 49.4, 0, null, 65.8]
+- id: y1947
+  name: Bundesarchiv Bild 183-M1015-316, Berlin, Parzellen im Tiergarten.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bundesarchiv_Bild_183-M1015-316%2C_Berlin%2C_Parzellen_im_Tiergarten.jpg/500px-Bundesarchiv_Bild_183-M1015-316%2C_Berlin%2C_Parzellen_im_Tiergarten.jpg
+  author: Otto Donath, Bundesarchiv, Bild 183-M1015-316
+  licence: CC BY-SA 3.0 DE
+  licence_url: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+  title: Vegetable plots in the park
+  date: '1947'
+  year: 1947
+  shows: People grow food where the park’s trees stood. Nearly all of them had been lost in the war or cut for firewood.
+  changed: Planting began again in 1949. Woods cover this spot now, so the gate has disappeared behind the trees.
+  season: {day: 210}
+  of: [1617.85, 298.7]
+  basis: solved
+  how: It follows from corners of the gate and of its south hall, whose true positions are known.
+  camera: upright
+  usual: {eye: [1.6, 0.5], fov: [48, 10]}
+  start: {x: 1500, y: 250, heading: 75, slope: 0.0}
+  points:
+    gate:
+    - [16.95, 6.4, 16.95, 36.2, 32.4]
+    - [-16.95, 6.4, 16.95, 60.6, 31.4]
+    - [-16.95, -6.4, 16.95, 63.3, 32.3]
+    - [15.65, 4.7, 19.78, 37.4, 28.7]
+    - [-15.65, 4.7, 19.78, 59.9, 27.7]
+    - [-15.65, -4.7, 19.78, 62.4, 28.3]
+    - [-32.3, 5.4, 9.4, 72.4, 40.7]
+    - [-32.3, 0, 10.8, 74.0, 38.4]
+- id: y1982
+  name: 1982-05-26 Berlin Reichstag.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/1982-05-26_Berlin_Reichstag.jpg/1280px-1982-05-26_Berlin_Reichstag.jpg
+  author: Monster4711
+  licence: CC0
+  licence_url: https://creativecommons.org/publicdomain/zero/1.0/deed.en
+  title: The Reichstag beside the Wall
+  date: 26 May 1982
+  year: 1982
+  shows: The restored Reichstag without a dome. The Berlin Wall ran right behind it.
+  changed: The glass dome by Norman Foster was added when parliament moved in, in 1999.
+  season: {day: 146}
+  of: [1468, 561]
+  basis: solved
+  how: It follows from corners and windows of the Reichstag, whose true positions are known.
+  today: reichstag_2021
+  camera: upright
+  usual: {eye: [1.7, 0.5], fov: [48, 15], side: [0, 0.2]}
+  start: {x: 1400, y: 600, heading: 95, slope: 0.1}
+  points:
+    reichstag:
+    - [68.7, 43.9, null, 17.2, null]
+    - [56.95, 49.4, 0, 23.9, 87.0]
+    - [45.1, 45.6, null, 30.7, null]
+    - [22.35, 45.6, null, 44.3, null]
+    - [-22.35, 45.6, null, 67.8, null]
+    - [-45.1, 45.6, null, 79.2, null]
+    - [-56.95, 49.4, 0, 86.3, 86.0]
+- id: y1989
+  name: BrandenburgerTorDezember1989.jpg
+  file: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/BrandenburgerTorDezember1989.jpg/1280px-BrandenburgerTorDezember1989.jpg
+  author: SSGT F. Lee Corkran, US Department of Defense
+  licence: Public domain
+  title: Crowds at the Wall
+  date: 1 December 1989
+  year: 1989
+  shows: Three weeks after the border opened, people wait in front of the Wall for the Brandenburg Gate to open too.
+  changed: It opened on 22 December 1989. The Wall here is gone, and a double row of cobbles marks its line.
+  season: {day: 335}
+  of: [1617.85, 298.7]
+  basis: solved
+  how: It follows from corners and columns of the gate and its halls, whose true positions are known.
+  today: gate_2011
+  camera: tilted
+  usual: {eye: [5, 2], fov: [70, 20]}
+  start: {x: 1540, y: 340, heading: 105, slope: -0.1}
+  points:
+    gate:
+    - [16.95, -6.4, 16.95, 37.7, 34.6]
+    - [16.95, 6.4, 16.95, 40.7, 32.6]
+    - [-16.95, 6.4, 16.95, 58.9, 35.0]
+    - [15.65, 4.7, 19.78, 40.3, 29.7]
+    - [-15.65, 4.7, 19.78, 57.6, 32.4]
+    - [15.25, 4.55, 13.5, 41.3, 36.2]
+    - [9.52, 4.55, 13.5, 44.9, 36.4]
+    - [3.79, 4.55, 13.5, 48.5, 36.6]
+    - [-3.79, 4.55, 13.5, 52.4, 37.1]
+    - [-15.25, 4.55, 13.5, 57.7, 37.8]
+    - [31, 4.3, 7.9, 29.7, 42.6]
+    - [17.4, 4.3, 7.9, 39.8, 42.5]
+    - [-31, 4.3, 7.9, 63.8, 42.6]
+todays:
+  gate_2011:
+    name: Berlin Brandenburger Tor BW 1.jpg
+    file: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Berlin_Brandenburger_Tor_BW_1.jpg/1280px-Berlin_Brandenburger_Tor_BW_1.jpg
+    author: Berthold Werner
+    licence: CC BY-SA 3.0
+    licence_url: https://creativecommons.org/licenses/by-sa/3.0
+    date: 29 March 2011
+    note: The same side of the gate, from closer.
+  siegesallee_2003:
+    name: Siegesallee - Original Site, 2003.jpg
+    file: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Siegesallee_-_Original_Site%2C_2003.jpg/960px-Siegesallee_-_Original_Site%2C_2003.jpg
+    author: Tonythepixel
+    licence: Public domain
+    date: December 2003
+    note: The path that is left of the avenue. The exact spot is not recorded.
+  reichstag_2023:
+    name: Platz der Republik 2023.jpg
+    file: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Platz_der_Republik_2023.jpg/1280px-Platz_der_Republik_2023.jpg
+    author: Tobiasi0
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    date: 4 May 2023
+    note: The same direction, from the lawn.
+  reichstag_2021:
+    name: Reichstagsgebäude von Westen.jpg
+    file: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Reichstagsgeb%C3%A4ude_von_Westen.jpg/1280px-Reichstagsgeb%C3%A4ude_von_Westen.jpg
+    author: Jörg Braukmann
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    date: 2 August 2021
+    note: The same front, from the lawn.
+  wagner_2019:
+    name: 2019-05-05-Richard-Wagner-Denkmal-1.jpg
+    file: https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/2019-05-05-Richard-Wagner-Denkmal-1.jpg/1280px-2019-05-05-Richard-Wagner-Denkmal-1.jpg
+    author: Gunnar Klack
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0
+    date: 5 May 2019
+    note: The memorial under its roof.

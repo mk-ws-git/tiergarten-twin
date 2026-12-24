@@ -1,0 +1,183 @@
+# The ponds and gardens that show their trees, sightings, history and summer heat together.
+# Read docs/places.md before changing anything here.
+#
+# water, garden: numbers in OpenStreetMap. Only the names marked `named: true` are on the map there;
+#   the others are descriptions, chosen so that people can find the place.
+# seen: what each old plan or photo shows at this spot, read by eye from the pictures in web/public/data/history.
+#   A year is left out where the picture is blank or shows nothing clearly.
+# fact: from the source given with it, never from the pictures.
+
+around_m: 20          # trees and sightings count up to this far outside the outline
+top_species: 5
+frame: {width_px: 360, height_px: 270, margin_m: 25, least_m: 160}   # the small pictures of the same spot over time
+
+sources:
+  neuer_see: {name: "Bezirksamt Mitte, park sign on the Neuer See", url: "https://www.berlin.de/kunst-und-kultur-mitte/geschichte/erinnerungskultur/gedenktafel-datenbank/id-2486_neuer-see.pdf"}
+  rousseau: {name: "Bezirksamt Mitte, park sign on the Rousseau island and Luiseninsel", url: "https://www.berlin.de/kunst-und-kultur-mitte/geschichte/erinnerungskultur/gedenktafel-datenbank/id-2487_rousseau-insel.pdf"}
+  wikipedia: {name: "German Wikipedia, Großer Tiergarten", url: "https://de.wikipedia.org/wiki/Gro%C3%9Fer_Tiergarten"}
+  monument_office: {name: "Landesdenkmalamt Berlin, Englischer Garten", url: "https://www.berlin.de/landesdenkmalamt/denkmale/highlight-denkmale-der-alliierten/grossbritannien/mitte/englischer-garten-647982.php"}
+  flora: {name: "Landesdenkmalamt Berlin, press release on the Floraplatz, 17 October 2023", url: "https://www.berlin.de/landesdenkmalamt/aktivitaeten/presse/2023/pressemitteilung.1375900.php"}
+  steppe: {name: "steppengarten.de, history", url: "https://www.steppengarten.de/home/geschichte"}
+  pergola: {name: "Bildhauerei in Berlin, colonnade of the Rosengarten", url: "https://bildhauerei-in-berlin.de/bildwerk/suedost-kolonnade-des-rosengartens-6299/"}
+
+places:
+  - id: neuer-see
+    name: Neuer See
+    named: true
+    kind: pond
+    water: [r26993, w123336835, w119017298]
+    fact: {text: "The lake belongs to the part of the park designed by Peter Joseph Lenné. People already rowed and skated on it in the 19th century.", source: neuer_see}
+    seen:
+      1765: "No lake yet. A broad ditch crosses woodland, with fields beside it."
+      1910: "The lake with its islands, close to today's outline."
+      1928: "The lake lies between dense old trees."
+      1953: "The lake is still there, but the woods around it are gone. A large bare, light area lies on the west bank."
+  - id: rousseau
+    name: Waters at the Rousseau island
+    name_de: Gewässer an der Rousseau-Insel
+    kind: pond
+    water: [r53477, w25947652, w28584868, w25947068, w116711140]
+    fact: {text: "The court gardener Justus Ehrenreich Sello laid out this part, with the Rousseau island, in 1792.", source: wikipedia}
+    seen:
+      1765: "Woodland. A small stream runs through the northern part, where the water is today."
+      1835: "Lenné's design draws a winding lake with an island close to today's course."
+      1910: "The waters have almost today's outline. The map labels the Rousseau island."
+      1928: "Trees hide most of the water."
+      1953: "The water lies open. Only few trees are left around it."
+  - id: loewen
+    name: Pond at the Löwenbrücke
+    name_de: Teich an der Löwenbrücke
+    kind: pond
+    water: [r1628978]
+    fact: {text: "The Löwenbrücke is Berlin's oldest suspension bridge.", source: neuer_see}
+    seen:
+      1765: "Woodland and wet ground, with small streams in the west."
+      1910: "The pond and the Löwenbrücke are on the map. The arm along the road ran farther north than today."
+      1928: "Clearings with the pond between dense trees. The bridge shows as a light line."
+      1953: "The pond is there. The trees around it are gone, and new paths cross the open ground."
+  - id: adler
+    name: Stream at the Adlerbrücke
+    name_de: Wasserlauf an der Adlerbrücke
+    kind: pond
+    water: [r1640505, w116709557]
+    seen:
+      1765: "Woodland with straight avenues. No stream is drawn here."
+      1835: "Lenné's design draws a winding stream almost where it runs today."
+      1910: "The stream and its wider part, with a small island, are on the map."
+      1928: "Hidden under dense trees."
+      1953: "The stream lies in open ground between new paths."
+  - id: venus
+    name: Venusbassin
+    named: true
+    kind: pond
+    water: [w28873112]
+    fact: {text: "The basin dates from about 1757. Plans of 1949 and 1950 to fill it in were not carried out. It was later called Goldfischteich and has been rebuilt as the Venusbassin.", source: steppe}
+    seen:
+      1765: "A long, narrow, straight basin between rows of trees."
+      1835: "Lenné's design gives the basin a curved edge and wider ends."
+      1910: "Goldfischteich on the map, a little longer than today and with the curved edge."
+      1928: "The basin shows as a dark strip between the trees."
+      1953: "The basin is still there, without its curved edge and almost without trees."
+  - id: fauler-see
+    name: Fauler See
+    named: true
+    kind: pond
+    water: [w4631371, w25490326]
+    seen:
+      1765: "Woodland with a ditch running through it. No pond yet."
+      1910: "The pond and its narrow western arm are on the map, close to today's outline."
+      1928: "The pond shows as a clearing between the trees."
+      1953: "The pond shows clearly. The narrow arm is hard to make out, and the trees are gone."
+  - id: stern
+    name: Pond by the Großer Stern
+    name_de: Teich am Großen Stern
+    kind: pond
+    water: [w162993147]
+    seen:
+      1765: "A small stream runs through woodland here."
+      1910: "The pond is on the map, a little larger than today."
+      1928: "Trees hide the pond."
+      1953: "The pond lies in open ground."
+  - id: zelten
+    name: Ponds south of the Zeltenplatz
+    name_de: Teiche südlich des Zeltenplatzes
+    kind: pond
+    water: [w120654667, w120654668, w120654662, w120654664, w120654670, r1653912]
+    seen:
+      1765: "Woodland between avenues that spread out from the square like a fan. No water."
+      1835: "The same avenues in Lenné's design, still without water here."
+      1910: "A chain of narrow ponds between the avenues. The eastern one had a different shape."
+      1928: "Trees hide the ponds."
+      1953: "Traces of the chain show in open ground. Most of the avenues have disappeared."
+  - id: querallee
+    name: Stream by the Große Querallee
+    name_de: Wasserlauf an der Großen Querallee
+    kind: pond
+    water: [w119026451]
+    seen:
+      1765: "Woodland with narrow parallel rows of trees. No stream."
+      1835: "Woodland in Lenné's design. No stream is drawn here."
+      1910: "The stream is on the map, close to today's outline."
+      1928: "Hidden under trees."
+      1953: "The stream runs through open ground beside a new path."
+  - id: english
+    name: Englischer Garten
+    named: true
+    kind: garden
+    garden: [w533429480]
+    water: [r1663603]
+    fact: {text: "Willy Alverdes designed the garden on land taken from the palace park. It opened in May 1952. British people and the royal family had given more than 5,000 trees and shrubs for the Tiergarten.", source: monument_office}
+    seen:
+      1765: "A wet meadow with a winding stream, beside a walled or fenced garden with rows of trees."
+      1910: "Part of the palace park of Bellevue, with winding paths. No pond."
+      1928: "Still palace park, without the pond. A light plot with rows of trees lies in the east."
+      1953: "The new garden with its pond and young planting."
+  - id: roses
+    name: Rosengarten
+    named: true
+    kind: garden
+    garden: [w119369411]
+    fact: {text: "The colonnade was built in 1909 and 1910, probably to plans by the park's director Felix Freudemann. The garden was redesigned in 1936, badly damaged in the war and made much shorter afterwards.", source: pergola}
+    seen:
+      1765: "Woodland beside a stream."
+      1835: "Woodland in Lenné's design, north of the winding lake."
+      1910: "The new rose garden, longer than today, with two pools and round beds."
+      1928: "The garden with its round beds shows clearly between dense trees."
+      1953: "A shorter, simpler garden with long straight strips."
+  - id: luise
+    name: Luiseninsel
+    named: true
+    kind: garden
+    garden: [w28586183]
+    water: [r53487, w119026444]
+    fact: {text: "In the 19th century the garden director Eduard Neide gave the island its marble statues and ornamental beds.", source: rousseau}
+    seen:
+      1765: "Woodland. No island yet."
+      1835: "Lenné's design already has water around islands here, but in another shape."
+      1910: "The island with both monuments, almost in today's outline."
+      1928: "The clearing with its beds lies between dense trees."
+      1953: "The island and its water are clear to see. The old trees around them are gone."
+  - id: flora
+    name: Floraplatz
+    named: true
+    kind: garden
+    garden: [w119969459]
+    fact: {text: "Georg Wenzeslaus von Knobelsdorff laid out the square in the 18th century. Eight bronze animals were placed around it in about 1905. It was restored in 2022 and 2023.", source: flora}
+    seen:
+      1765: "A round clearing named Flora Salon, with a ring of trees and avenues leading to it."
+      1835: "The round square is kept in Lenné's design."
+      1910: "Floraplatz with ring paths and avenues."
+      1928: "A round clearing with the statue in its middle."
+      1953: "Only a faint circle in open ground."
+  - id: steppe
+    name: Steppengarten
+    named: true
+    kind: garden
+    garden: [w504517040]
+    fact: {text: "Willy Alverdes planned the garden in 1952, and it was built from January to May 1953. Volunteers have cared for it since 2011.", source: steppe}
+    seen:
+      1765: "Woodland crossed by straight paths, beside the long basin."
+      1835: "Lenné's design has a small clearing with a curved edge here."
+      1910: "Woodland between the Goldfischteich and the wide Siegesallee."
+      1928: "Still woodland beside the Siegesallee."
+      1953: "Open ground beside the basin. A light patch lies in the north of today's garden."

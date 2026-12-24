@@ -1,0 +1,159 @@
+# Historical plans and aerial photos, all drawn into one frame so they can be compared.
+frame: [386800, 5818700, 390100, 5820300]   # EPSG:25833, metres: west, south, east, north
+width_px: 4125                              # 0.8 m per pixel
+paper: [239, 233, 219]                      # colour where a plan has nothing
+
+# Map services of the city. They arrive already georeferenced by the city.
+# offsets_m: distance between clear points (building corners, bridges, statues) here and in
+# the 2025 photo, read by eye at 0.25 m per pixel. The 2025 photo is the reference.
+services:
+  y1910:
+    url: https://gdi.berlin.de/services/wms/straubeplan
+    layer: straubeplan
+    offsets_m: {Luise memorial: 1.0, Bellevue court: 5, Reichstag court: 1, Brandenburg Gate: 4.3, Lutherbrücke: 1.3, Moltkebrücke: 1.8}
+  y1928:
+    url: https://gdi.berlin.de/services/wms/luftbild_1928_04
+    layer: c_luftbilder_1928_04_raster
+    offsets_m: {Luise memorial: 3, Bellevue court: 4.4, Reichstag court: 5.4, Lutherbrücke: 1.3, Moltkebrücke: 3.8}
+  y1953:
+    url: https://gdi.berlin.de/services/wms/luftbild_1953_22
+    layer: c_luftbilder_1953_22_raster
+    offsets_m: {Bellevue court: 7.4, Reichstag court: 8, Lutherbrücke: 1, Großer Stern: 1, Moltkebrücke: 5, Soviet memorial: 10}
+  y2025:
+    url: https://gdi.berlin.de/services/wms/truedop_2025_sommer
+    layer: truedop_2025_sommer_rgb
+
+# Places that exist both on the old plans and on the 1910 map, read there in EPSG:25833.
+places:
+  Großer Stern: [388039, 5819545]
+  Kleiner Stern: [388703, 5819594]
+  Hofjägerallee at Tiergartenstraße: [388119, 5819000]
+  Große Sternallee at Tiergartenstraße: [388764, 5819026]
+  Große Sternallee at the stream: [388497, 5819219]
+  Große Sternallee at the riding path: [388581, 5819386]
+  Große Querallee at Tiergartenstraße: [388889, 5819019]
+  Große Querallee at Bellevueallee: [389041, 5819403]
+  Große Querallee at the Chaussee: [389120, 5819634]
+  Große Querallee at Zeltenallee: [389200, 5819847]
+  Kastanienallee at Bellevueallee: [388581, 5819659]
+  Kemperplatz: [389500, 5819156]
+  Lennéstraße corner: [389841, 5819275]
+  Potsdamer Platz: [389831, 5818975]
+  Potsdamer Tor: [389869, 5818955]
+  Leipziger Platz: [389956, 5818958]
+  Brandenburg Gate: [389918, 5819702]
+  Floraplatz: [389332, 5819534]
+  Zeltenplatz: [388900, 5819870]
+
+# Scanned plans from Wikimedia Commons. Points are pixels in the scan when it is 1300 px wide.
+# `area` cuts a sheet to the part it was drawn for, so its title does not cover its neighbour.
+sheets:
+  moll1765:
+    url: https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Geometrischer_plan_des_Koeniglichen_Thiergartens_vor_Berlin_1765.jpg/3840px-Geometrischer_plan_des_Koeniglichen_Thiergartens_vor_Berlin_1765.jpg
+    points:
+      Großer Stern: [490, 586]
+      Kleiner Stern: [755, 588]
+      Hofjägerallee at Tiergartenstraße: [502, 820]
+      Große Sternallee at Tiergartenstraße: [766, 830]
+      Kemperplatz: [1059, 801]
+      Potsdamer Tor: [1197, 898]
+      Leipziger Platz: [1242, 900]
+      Brandenburg Gate: [1247, 588]
+      Floraplatz: [1003, 636]
+      Zeltenplatz: [842, 479]
+  lenne06:
+    url: https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Tiergarten-Plan_von_Lenn%C3%A9%2C_1835_-06.jpg/1920px-Tiergarten-Plan_von_Lenn%C3%A9%2C_1835_-06.jpg
+    area: [[388900, 5819000], [389490, 5819060], [389960, 5819130], [390000, 5819700], [389930, 5819900], [389320, 5819920], [389340, 5820190], [389200, 5820170], [388830, 5819930], [388860, 5819600]]
+    points:
+      Brandenburg Gate: [776, 1193]
+      Potsdamer Platz: [139, 1010]
+      Leipziger Platz: [137, 1132]
+      Kemperplatz: [314, 749]
+      Floraplatz: [675, 609]
+      Große Querallee at the Chaussee: [780, 425]
+      Große Querallee at Bellevueallee: [583, 318]
+      Große Querallee at Zeltenallee: [961, 521]
+      Zeltenplatz: [1005, 219]
+      Lennéstraße corner: [413, 1075]
+  lenne07:
+    url: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Tiergarten-Plan_von_Lenn%C3%A9%2C_1837_-07.jpg/1920px-Tiergarten-Plan_von_Lenn%C3%A9%2C_1837_-07.jpg
+    area: [[388020, 5819585], [388260, 5819960], [388570, 5819850], [388800, 5819930], [389120, 5820020], [389235, 5819950], [389070, 5819425], [388735, 5819600]]
+    points:
+      Großer Stern: [84, 571]
+      Kleiner Stern: [695, 567]
+      Große Querallee at the Chaussee: [1100, 567]
+      Große Querallee at Bellevueallee: [1003, 768]
+      Große Querallee at Zeltenallee: [1192, 378]
+      Kastanienallee at Bellevueallee: [607, 503]
+      Zeltenplatz: [899, 330]
+  lenne05:
+    url: https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tiergarten-Plan_von_Lenn%C3%A9%2C_1835_-05.jpg/1920px-Tiergarten-Plan_von_Lenn%C3%A9%2C_1835_-05.jpg
+    area: [[388020, 5819595], [388740, 5819612], [389065, 5819425], [388890, 5819000], [388100, 5818990]]
+    points:
+      Großer Stern: [34, 167]
+      Kleiner Stern: [716, 167]
+      Hofjägerallee at Tiergartenstraße: [36, 748]
+      Große Sternallee at Tiergartenstraße: [699, 771]
+      Große Sternallee at the stream: [451, 559]
+      Große Sternallee at the riding path: [541, 391]
+      Große Querallee at Tiergartenstraße: [826, 772]
+      Große Querallee at Bellevueallee: [1018, 392]
+
+# What the page shows, oldest first. The last one is always the comparison partner.
+periods:
+  - id: y1765
+    sheets: [moll1765]
+    label: "1765"
+    title: Plan of the royal park
+    kind: Engraved plan
+    note: Straight avenues meet at stars and clearings, with trees planted between them. A stream crosses the south-west, but the ponds of today are not there yet.
+    credit: Unknown author, Moll map collection, Moravian Library Brno, via Wikimedia Commons
+    licence: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Geometrischer_plan_des_Koeniglichen_Thiergartens_vor_Berlin_1765.jpg
+  - id: y1835
+    sheets: [lenne06, lenne07, lenne05]
+    label: 1835–37
+    split: 0.8      # opens with more of the old side, because the west is empty
+    title: Lenné’s design
+    kind: Design drawings
+    note: Three design sheets joined together. Winding paths and a chain of ponds loosen the straight avenues. A design shows what was intended, not always what was built. No sheet for the west is used here.
+    credit: Peter Joseph Lenné, drawn by Gerhard Koeber, Landesarchiv Berlin, via Wikimedia Commons
+    licence: Public domain
+    source: https://commons.wikimedia.org/wiki/File:Tiergarten-Plan_von_Lenn%C3%A9,_1835_-05.jpg
+  - id: y1910
+    service: y1910
+    label: "1910"
+    title: Straube’s city map
+    kind: Printed map
+    note: Winding paths and a chain of ponds now run through the whole park. The Siegessäule still stands in front of the Reichstag. The city dates the 44 map sheets between 1910 and 1922.
+    credit: Geoportal Berlin, Straubes Übersichtsplan
+    licence: Datenlizenz Deutschland Zero 2.0
+    source: https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/9271450c-f95a-358a-9cff-093484cb73ae
+  - id: y1928
+    service: y1928
+    label: c. 1928
+    title: The park before the war
+    kind: Aerial photo
+    note: Old trees cover most of the park. The Großer Stern is still a small junction. The city gives the date only as around 1928.
+    credit: Geoportal Berlin, Luftbilder 1928, Hansa Luftbild
+    licence: Datenlizenz Deutschland Zero 2.0
+    source: https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/bed1a566-7002-332a-bf87-f778b4f9fd5d
+  - id: y1953
+    service: y1953
+    label: "1953"
+    title: After the trees were cut
+    kind: Aerial photo
+    note: After the war Berliners burned the trees as fuel. About 700 of some 200,000 were left. Replanting began in March 1949, so most trees here are still too small to see.
+    fact_source: https://de.wikipedia.org/wiki/Gro%C3%9Fer_Tiergarten
+    credit: Geoportal Berlin, Luftbilder 1953
+    licence: Datenlizenz Deutschland Zero 2.0
+    source: https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/5a600fb6-cb83-38d2-8a46-baf44e8b4fd2
+  - id: y2025
+    service: y2025
+    label: "2025"
+    title: Today
+    kind: Aerial photo
+    note: Aerial photo of summer 2025.
+    credit: Geoportal Berlin, TrueDOP 2025
+    licence: Datenlizenz Deutschland Zero 2.0
+    source: https://gdi.berlin.de/services/wms/truedop_2025_sommer?request=GetCapabilities&service=WMS

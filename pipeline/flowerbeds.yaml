@@ -1,0 +1,276 @@
+# The planted beds of the park: where they are, what grows there, and how we know.
+# Read docs/flower-beds.md before changing anything here.
+#
+# source: a key of `sources` means that the plant is documented for this garden. Without one it is illustrative:
+# a plant that suits the place, chosen by hand, and the map says so.
+# Dates are positions in the year: 5 is 1 May, 5.5 the middle of May, 12.9 the end of December.
+
+osm_release_layers: [land_use, land]
+path_half_width_m: 1.2     # kept free in outlines from the habitat map and where paths_inside is set
+
+sources:
+  audiowalk: {name: "GreenSteps, Tiergarten Audiowalk (guidemate), about 2023"}
+  monument_office: {name: "Landesdenkmalamt Berlin, Englischer Garten", url: "https://www.berlin.de/landesdenkmalamt/denkmale/highlight-denkmale-der-alliierten/grossbritannien/mitte/englischer-garten-647982.php"}
+  flora_plan: {name: "Bezirksamt Mitte, press release on the Floraplatz, 15 March 2023", url: "https://www.berlin.de/ba-mitte/aktuelles/pressemitteilungen/2023/pressemitteilung.1304404.php"}
+  steppengarten: {name: "steppengarten.de, plant list and garden diary"}
+  tagesspiegel_bulbs: {name: "Der Tagesspiegel, 1 March 2015"}
+  tagesspiegel_bedding: {name: "Der Tagesspiegel, 2015, on summer bedding in Mitte"}
+  sculptures: {name: "Bildhauerei in Berlin, Königin Luise"}
+  sightings: {name: "Pl@ntNet sightings through GBIF, 2018 to 2024, CC BY 4.0", url: "https://doi.org/10.15468/mma2ec"}
+
+# form: which drawing, height in metres. bloom: usual flowering time. habit:
+#   perennial dies back in late autumn, grass is cut in late winter, bulb is only up around its flowers,
+#   evergreen keeps its leaves, rose keeps bare stems, bedding is planted and cleared (dates stand with the bed)
+plants:
+  gloria_dei: {name: "Rose 'Gloria Dei'", botanical: Rosa, form: rose, height: 1.0, leaf: "#3f5a30", flowers: ["#f3dc8c", "#f6e3a6", "#f2c9a8"], bloom: [6, 10.5], habit: rose}
+  schneewittchen: {name: "Rose 'Schneewittchen'", botanical: Rosa, form: rose, height: 1.1, leaf: "#4c6b38", flowers: ["#fbfaf4"], bloom: [6, 10.8], habit: rose}
+  white_pet: {name: "Rose 'Little White Pet'", botanical: Rosa, form: rose, height: 0.6, leaf: "#46643a", flowers: ["#faf3f0"], bloom: [6, 10.5], habit: rose}
+  gertrude_jekyll: {name: "Rose 'Gertrude Jekyll'", botanical: Rosa, form: rose, height: 1.2, leaf: "#48663a", flowers: ["#d8598e", "#e0709f"], bloom: [6, 10], habit: rose}
+  shrub_rose: {name: Shrub roses, botanical: Rosa, form: rose, height: 1.4, leaf: "#48663a", flowers: ["#e79ab4", "#c8395c", "#f4e6d8", "#eab49a"], bloom: [6, 9.8], habit: rose}
+  bed_rose: {name: Bed roses, botanical: Rosa, form: rose, height: 0.8, leaf: "#46643a", flowers: ["#c93a4e", "#e58aa5", "#f3e3d2"], bloom: [6, 10.5], habit: rose}
+  lavender: {name: Lavender, botanical: Lavandula angustifolia, form: spike, height: 0.45, leaf: "#8b987c", flowers: ["#7a68ad", "#6b5aa3"], bloom: [6.3, 8], habit: evergreen}
+  hosta: {name: Hosta, botanical: Hosta sieboldii, form: leafy, height: 0.45, leaf: "#6f8f4a", flowers: ["#b9a5d0"], bloom: [7.3, 8.7], habit: perennial}
+  delphinium: {name: Delphinium, botanical: Delphinium, form: candle, height: 1.5, leaf: "#54753f", flowers: ["#4b62b8", "#6d7fd0"], bloom: [6, 7.4], habit: perennial}
+  sedum: {name: Orpine, botanical: Sedum telephium, form: umbel, height: 0.5, leaf: "#8aa07a", flowers: ["#b9617a"], bloom: [8.3, 10.3], habit: perennial}
+  snapdragon: {name: Snapdragon, botanical: Antirrhinum majus, form: candle, height: 0.5, leaf: "#557a3a", flowers: ["#fbf6ec", "#e88aa4", "#c02c3c"], bloom: [6, 10], habit: bedding}
+  mealy_sage: {name: Mealy sage, botanical: Salvia farinacea, form: spike, height: 0.6, leaf: "#66854a", flowers: ["#4a4fa8"], bloom: [6, 10.4], habit: bedding}
+  blue_basil: {name: African blue basil, botanical: Ocimum kilimandscharicum, form: spike, height: 0.7, leaf: "#5f6a4e", flowers: ["#a98bc0"], bloom: [6.5, 10.3], habit: bedding}
+  tobacco: {name: Flowering tobacco, botanical: Nicotiana alata, form: poppy, height: 0.8, leaf: "#6c8f45", flowers: ["#f7f5ea"], bloom: [6.5, 10.3], habit: bedding}
+  tulip: {name: Tulips, botanical: Tulipa, form: tulip, height: 0.45, leaf: "#6f9263", flowers: ["#d2303a", "#f0c330", "#e77fa0", "#f5efe4"], bloom: [4.3, 5.5], habit: bulb}
+  crocus: {name: Crocuses, botanical: Crocus, form: low, height: 0.13, leaf: "#567a3c", flowers: ["#8a63b8", "#f0b52a", "#f4f0f6"], bloom: [2.7, 3.8], habit: bulb}
+  hyacinth: {name: Hyacinths, botanical: Hyacinthus orientalis, form: candle, height: 0.28, leaf: "#5c8a45", flowers: ["#5b69c0", "#e9a0b8", "#f6f2ea"], bloom: [4, 5], habit: bulb}
+  daffodil: {name: Daffodils, botanical: Narcissus, form: daffodil, height: 0.38, leaf: "#5f8a4e", flowers: ["#f2cf2f", "#f7ecb0"], bloom: [3.4, 4.7], habit: bulb}
+  winter_aconite: {name: Winter aconite, botanical: Eranthis hyemalis, form: low, height: 0.1, leaf: "#5c8f3c", flowers: ["#f2cc1c"], bloom: [1.7, 3.2], habit: bulb}
+  azalea: {name: Yellow azalea, botanical: Rhododendron luteum, form: shrub, height: 2.4, leaf: "#5d8040", flowers: ["#f0c327", "#f3cf4a"], bloom: [5, 6], habit: shrub, autumn: "#b4552c"}
+  alpenrose: {name: Rusty-leaved alpenrose, botanical: Rhododendron ferrugineum, form: shrub, height: 0.8, leaf: "#3e5a30", flowers: ["#d2466f"], bloom: [5.3, 7.2], habit: evergreen}
+  fringecup: {name: Fringecups, botanical: Tellima grandiflora, form: candle, height: 0.6, leaf: "#64863f", flowers: ["#dfe3b4"], bloom: [5, 6.7], habit: evergreen}
+  ladys_mantle: {name: Lady's mantle, botanical: Alchemilla mollis, form: mound, height: 0.4, leaf: "#7f9b55", flowers: ["#ccd05c"], bloom: [6, 8], habit: perennial}
+  bigroot_geranium: {name: Bigroot geranium, botanical: Geranium macrorrhizum, form: mound, height: 0.35, leaf: "#64864a", flowers: ["#cf6d9c"], bloom: [5, 7], habit: evergreen}
+  solomons_seal: {name: Solomon's seal, botanical: Polygonatum multiflorum, form: leafy, height: 0.6, leaf: "#6b9048", flowers: ["#f3f4e4"], bloom: [4.8, 6], habit: perennial}
+  columbine: {name: Columbine, botanical: Aquilegia vulgaris, form: poppy, height: 0.7, leaf: "#6c8d5c", flowers: ["#6a58ac", "#c777a0"], bloom: [5.2, 6.6], habit: perennial}
+  russian_sage: {name: Russian sage, botanical: Salvia yangii, form: spike, height: 1.0, leaf: "#9aa694", flowers: ["#7f83c8"], bloom: [7, 10], habit: perennial}
+  mountain_mint: {name: Short-toothed mountain mint, botanical: Pycnanthemum muticum, form: umbel, height: 0.8, leaf: "#9fb093", flowers: ["#dfe2e0"], bloom: [7, 9.7], habit: perennial}
+  bearded_iris: {name: Bearded iris, botanical: Iris barbata, form: iris, height: 0.8, leaf: "#7f9a72", flowers: ["#6b55a8", "#efd97a", "#b8a3d8"], bloom: [5.2, 6.5], habit: perennial}
+  white_wood_aster: {name: White wood aster, botanical: Aster divaricatus, form: daisy, height: 0.6, leaf: "#4d6b3a", flowers: ["#f5f3ee"], bloom: [8, 10.4], habit: perennial}
+  snowdrop: {name: Snowdrops, botanical: Galanthus, form: low, height: 0.14, leaf: "#6f8f63", flowers: ["#fbfcf7"], bloom: [2, 3.4], habit: bulb}
+  tommasini_crocus: {name: Early crocus, botanical: Crocus tommasinianus, form: low, height: 0.12, leaf: "#567a3c", flowers: ["#a48bcb"], bloom: [2.5, 3.5], habit: bulb}
+  grape_hyacinth: {name: Grape hyacinths, botanical: Muscari, form: low, height: 0.18, leaf: "#5c8646", flowers: ["#3e4fae"], bloom: [4, 5.2], habit: bulb}
+  allium: {name: "Ornamental onion 'Akbulak'", botanical: Allium jesdianum, form: allium, height: 0.8, leaf: "#7b9a63", flowers: ["#8d5bb0"], bloom: [5, 6.3], habit: bulb}
+  camassia: {name: Camassia, botanical: Camassia, form: candle, height: 0.7, leaf: "#6d9152", flowers: ["#6f83cc"], bloom: [5, 6], habit: bulb}
+  foxtail_lily: {name: Foxtail lily, botanical: Eremurus himalaicus, form: candle, height: 1.6, leaf: "#7d9c66", flowers: ["#f7f2e8"], bloom: [5.6, 6.8], habit: bulb}
+  catmint: {name: Catmint, botanical: Nepeta, form: spike, height: 0.5, leaf: "#8a9d7c", flowers: ["#8286c6"], bloom: [5.4, 8.5], habit: perennial}
+  atlas_poppy: {name: Atlas poppy, botanical: Papaver atlanticum, form: poppy, height: 0.4, leaf: "#8ba273", flowers: ["#ee8a3a"], bloom: [5.4, 8], habit: perennial}
+  caradonna: {name: "Woodland sage 'Caradonna'", botanical: Salvia nemorosa, form: spike, height: 0.6, leaf: "#657f52", flowers: ["#5a3f98"], bloom: [5.8, 7.8], habit: perennial}
+  knautia: {name: Macedonian scabious, botanical: Knautia macedonica, form: poppy, height: 0.7, leaf: "#758f58", flowers: ["#7d1f3a"], bloom: [6.2, 9], habit: perennial}
+  yarrow: {name: Yarrow, botanical: Achillea, form: umbel, height: 0.7, leaf: "#8a9c70", flowers: ["#e8c840"], bloom: [6.2, 8.5], habit: perennial}
+  feather_grass: {name: Mexican feather grass, botanical: Stipa tenuissima, form: grass, height: 0.55, leaf: "#b4b375", flowers: ["#d9cc9a"], bloom: [6, 9], habit: grass}
+  sneezeweed: {name: Sneezeweed, botanical: Helenium, form: daisy, height: 1.0, leaf: "#66853f", flowers: ["#cf6a22", "#e0a020"], bloom: [7.3, 9.6], habit: perennial}
+  coneflower: {name: Black-eyed Susan, botanical: Rudbeckia, form: daisy, height: 0.8, leaf: "#5b7a3a", flowers: ["#eeb21e"], bloom: [7.5, 10], habit: perennial}
+  cream_scabious: {name: Cream scabious, botanical: Scabiosa ochroleuca, form: poppy, height: 0.6, leaf: "#8a9e6e", flowers: ["#f1ebb4"], bloom: [7.2, 10], habit: perennial}
+  aster: {name: Asters, botanical: Aster, form: daisy, height: 0.8, leaf: "#5d7848", flowers: ["#8f7cc4", "#b48ac0"], bloom: [9, 11], habit: perennial}
+  fescue: {name: Atlas fescue, botanical: Festuca mairei, form: grass, height: 0.8, leaf: "#8c9c68", flowers: ["#c8bc88"], bloom: [6.5, 9], habit: grass}
+  dropseed: {name: Prairie dropseed, botanical: Sporobolus heterolepis, form: grass, height: 0.7, leaf: "#7f9c50", flowers: ["#c0a274"], bloom: [8, 10], habit: grass}
+  switchgrass: {name: "Switchgrass 'Emerald Chief'", botanical: Panicum virgatum, form: grass, height: 1.3, leaf: "#6d8f4c", flowers: ["#b89a80"], bloom: [8, 10.5], habit: grass}
+  pansy: {name: Pansies, botanical: Viola, form: mound, height: 0.18, leaf: "#55793a", flowers: ["#5d3f9c", "#f0c62c", "#f6f1e8"], bloom: [3, 6], habit: bedding}
+  begonia: {name: Begonias, botanical: Begonia semperflorens, form: mound, height: 0.25, leaf: "#6b7a3c", flowers: ["#d8485a", "#e98a94"], bloom: [5, 10.6], habit: bedding}
+  dark_begonia: {name: Dark-leaved begonias, botanical: Begonia semperflorens, form: mound, height: 0.25, leaf: "#5e3b30", flowers: ["#b0303f"], bloom: [5, 10.6], habit: bedding}
+  geranium: {name: Red geraniums, botanical: Pelargonium zonale, form: pelargonium, height: 0.4, leaf: "#5f8a3c", flowers: ["#cf2030"], bloom: [5, 10.6], habit: bedding}
+  orange_geranium: {name: Orange geraniums, botanical: Pelargonium, form: pelargonium, height: 0.4, leaf: "#66893e", flowers: ["#e8622a"], bloom: [5, 10.6], habit: bedding}
+  busy_lizzie: {name: Busy lizzies, botanical: Impatiens walleriana, form: mound, height: 0.3, leaf: "#5c8540", flowers: ["#f5efe9", "#e893b2"], bloom: [5, 10.4], habit: bedding}
+  lobelia: {name: Lobelia, botanical: Lobelia erinus, form: mound, height: 0.16, leaf: "#577a3e", flowers: ["#4454b8"], bloom: [5, 9.8], habit: bedding}
+  purple_bedding: {name: Purple bedding plants, botanical: Salvia, form: spike, height: 0.4, leaf: "#4c3a5e", flowers: ["#5b3388", "#47286e"], bloom: [5, 10.4], habit: bedding}
+  lilac_bedding: {name: Lilac bedding plants, botanical: Ageratum, form: mound, height: 0.28, leaf: "#6d8558", flowers: ["#a792cf"], bloom: [5, 10.4], habit: bedding}
+  silver_ragwort: {name: Silver-leaved plants, botanical: Senecio cineraria, form: leafy, height: 0.35, leaf: "#c3c9c0", flowers: ["#e4d27c"], bloom: [13, 13], habit: bedding}
+  marigold: {name: Yellow bedding plants, botanical: Tagetes, form: mound, height: 0.3, leaf: "#5b7f38", flowers: ["#f2c022"], bloom: [5, 10.5], habit: bedding}
+  canna: {name: Yellow canna, botanical: Canna, form: iris, height: 1.2, leaf: "#5d8a3e", flowers: ["#f0c81e"], bloom: [6.5, 10.4], habit: bedding}
+  fern: {name: Ferns, botanical: Dryopteris, form: leafy, height: 0.7, leaf: "#5b8040", flowers: ["#5b8040"], bloom: [13, 13], habit: perennial}
+  day_lily: {name: Orange day lily, botanical: Hemerocallis fulva, form: iris, height: 0.9, leaf: "#6d9444", flowers: ["#e07a2c"], bloom: [6.5, 8.2], habit: perennial}
+  loosestrife: {name: Dotted loosestrife, botanical: Lysimachia punctata, form: candle, height: 0.8, leaf: "#64883e", flowers: ["#ecc92a"], bloom: [6, 8.2], habit: perennial}
+  bellflower: {name: Bellflowers, botanical: "Campanula glomerata, C. trachelium", form: candle, height: 0.7, leaf: "#5f8142", flowers: ["#6d5cb8"], bloom: [6.2, 8.5], habit: perennial}
+  hemp_agrimony: {name: Hemp agrimony, botanical: Eupatorium cannabinum, form: umbel, height: 1.2, leaf: "#5f7f40", flowers: ["#c58ba2"], bloom: [7.2, 9.4], habit: perennial}
+
+# A bed has an outline: `osm` (OpenStreetMap), `habitat` (Berlin's habitat map 2024), `trace` (drawn from the
+# city's aerial photo, summer 2025, see `traces`) or `bushes` (single sightings). `free` is a trace cut out of it.
+# Where outlines overlap, the bed listed first keeps the ground.
+# plants: [plant, share, source]; `at` puts a plant along the edge or in the middle, `from` and `to` say when bedding stands.
+gardens:
+  - id: rockery
+    name: Englischer Garten, rock garden
+    note: "The city's monument office describes the rock garden with rhododendrons on the north shore. The plants come from sightings at this spot; how they are mixed is illustrative."
+    beds:
+      - outline: {osm: [w1430182908, w1413119406, w1413092017]}
+        plants:
+          - [winter_aconite, 2, sightings]
+          - [fringecup, 1, sightings]
+          - [ladys_mantle, 1.5, sightings]
+          - [bigroot_geranium, 1.5, sightings]
+          - [solomons_seal, 1, sightings]
+          - [columbine, 0.8, null]
+          - [alpenrose, 0.35, monument_office]
+      - outline: {bushes: rockery}
+        plants: [[azalea, 1, sightings]]
+  - id: teahouse
+    name: Englischer Garten, beds by the teahouse
+    note: "Two long beds around lawns, with clipped yews. A walk of about 2023 names the summer flowers, some of them for two borders whose place it does not give, so they are mixed here. Spring bulbs were planted in 2014."
+    beds:
+      - outline: {trace: [west_ring, east_ring], free: [west_lawn, east_lawn]}
+        plants:
+          - {plant: tulip, share: 4, source: tagesspiegel_bulbs, from: 1, to: 5.6}
+          - {plant: daffodil, share: 1.3, source: tagesspiegel_bulbs, from: 1, to: 5.6}
+          - {plant: hyacinth, share: 1, source: tagesspiegel_bulbs, from: 1, to: 5.6}
+          - {plant: crocus, share: 1.5, source: tagesspiegel_bulbs, from: 1, to: 5.6}
+          - {plant: snapdragon, share: 5, source: audiowalk, from: 5.6, to: 10.8}
+          - {plant: mealy_sage, share: 1.5, source: audiowalk, from: 5.6, to: 10.8}
+          - {plant: blue_basil, share: 0.8, source: audiowalk, from: 5.6, to: 10.8}
+          - {plant: tobacco, share: 0.8, source: audiowalk, from: 5.6, to: 10.8}
+  - id: roses
+    name: Rosengarten
+    note: "The varieties named by a walk of about 2023 stand in the beds it describes. The other rose beds are certain, but not which roses grow in them, so their colours are illustrative."
+    beds:
+      - outline: {osm: [w584749711]}
+        plants: [[white_pet, 1, audiowalk], [schneewittchen, 1, audiowalk]]
+      - outline: {osm: [w584749705, w584884124]}
+        plants: [[gertrude_jekyll, 1, audiowalk], {plant: lavender, share: 1, source: audiowalk, at: edge}]
+      - outline: {osm: [w584749708, w584749707, w584884122, w584884123]}
+        plants: [[shrub_rose, 6, audiowalk], [delphinium, 0.8, audiowalk], [hosta, 0.8, audiowalk], [sedum, 0.8, audiowalk], {plant: lavender, share: 1, source: audiowalk, at: edge}]
+      - outline: {osm: [w584749713, w584749715]}
+        plants: [[shrub_rose, 1, null]]
+      - outline: {trace: [rose_quarter_1, rose_quarter_2, rose_quarter_3, rose_quarter_4]}
+        plants: [[gloria_dei, 1, audiowalk]]
+      - outline: {trace: [rose_ring_1, rose_ring_2, rose_ring_3, rose_ring_4]}
+        plants: [[bed_rose, 1, null]]
+  - id: flora
+    name: Floraplatz
+    note: "The district named these four perennials for the replanting in 2023, and the monument office confirmed that it was done. Which plant stands where is illustrative."
+    beds:
+      - outline: {osm: [w1321714136, w1321714137, w1321714138, w1321714139, w1321714140, w1321714141, w1321714142, w1321714143]}
+        plants: [[russian_sage, 1, flora_plan], [mountain_mint, 1, flora_plan], [bearded_iris, 1, flora_plan], [white_wood_aster, 1, flora_plan]]
+  - id: steppe
+    name: Steppengarten
+    note: "Volunteers care for this garden and publish what they plant and when it flowers. The outline follows the sunny part in the aerial photo; the mix inside it is illustrative."
+    beds:
+      - outline: {trace: [steppe], paths_inside: true}
+        plants:
+          - [snowdrop, 0.7, steppengarten]
+          - [tommasini_crocus, 0.9, steppengarten]
+          - [daffodil, 0.6, steppengarten]
+          - [grape_hyacinth, 0.7, steppengarten]
+          - [allium, 0.8, steppengarten]
+          - [camassia, 0.5, steppengarten]
+          - [bearded_iris, 0.9, steppengarten]
+          - [foxtail_lily, 0.35, steppengarten]
+          - [catmint, 1.2, steppengarten]
+          - [atlas_poppy, 0.5, steppengarten]
+          - [caradonna, 1.4, steppengarten]
+          - [knautia, 0.7, steppengarten]
+          - [lavender, 0.7, steppengarten]
+          - [yarrow, 0.9, steppengarten]
+          - [feather_grass, 1.4, steppengarten]
+          - [sneezeweed, 0.7, steppengarten]
+          - [coneflower, 0.9, steppengarten]
+          - [cream_scabious, 0.6, steppengarten]
+          - [aster, 1.1, steppengarten]
+          - [fescue, 0.9, steppengarten]
+          - [dropseed, 1.1, steppengarten]
+          - [switchgrass, 0.6, steppengarten]
+  - id: luise
+    name: Luiseninsel
+    note: "The shapes and colours of the summer bedding are read from the city's aerial photo of summer 2025, and the pattern changes every year. Begonias, geraniums, busy lizzies and lobelia are documented for the island, but not for single beds. Plants marked illustrative only match the colour in the photo."
+    beds:
+      - outline: {trace: [luise_disc_north_middle, luise_disc_south_middle]}
+        plants: [{plant: silver_ragwort, share: 1, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_disc_north, luise_disc_south]}
+        plants: [{plant: purple_bedding, share: 1, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_lilac]}
+        plants: [{plant: lilac_bedding, share: 1, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_white_1, luise_white_2, luise_white_3, luise_white_4]}
+        plants: [{plant: marigold, share: 1, from: 5.2, to: 10.8}, {plant: busy_lizzie, share: 1, source: tagesspiegel_bedding, at: edge, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_round_north, luise_round_south]}
+        plants: [{plant: begonia, share: 1, source: tagesspiegel_bedding, from: 5.2, to: 10.8}, {plant: lobelia, share: 1, source: tagesspiegel_bedding, at: edge, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_orange_north, luise_orange_south]}
+        plants: [{plant: orange_geranium, share: 1, source: tagesspiegel_bedding, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_brown_north, luise_brown_south]}
+        plants: [{plant: dark_begonia, share: 1, source: tagesspiegel_bedding, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+      - outline: {trace: [luise_statue], free: [luise_plinth]}
+        plants: [[bed_rose, 1, sculptures], {plant: hosta, share: 1, source: audiowalk, at: edge}]
+      - outline: {trace: [luise_west]}
+        plants: [{plant: begonia, share: 1, source: audiowalk, from: 5.2, to: 10.8}, {plant: geranium, share: 1, source: audiowalk, at: edge, from: 5.2, to: 10.8}, {plant: canna, share: 1, source: audiowalk, at: middle, from: 5.2, to: 10.8}, {plant: pansy, share: 1, source: tagesspiegel_bedding, from: 3, to: 5.2}]
+  - id: rays
+    name: Rose beds by the Landwehrkanal
+    note: "The city's habitat map records roses in this fan of nine rays and a half circle. The kinds of roses and the lavender are illustrative."
+    beds:
+      - outline: {trace: [ray_1, ray_2, ray_3, ray_4, ray_5, ray_6, ray_7, ray_8, ray_9]}
+        plants: [[bed_rose, 1, null], {plant: lavender, share: 1, at: edge}]
+      - outline: {trace: [ray_half_circle]}
+        plants: [[bed_rose, 1, null]]
+  - id: azaleas
+    name: Rhododendronhain
+    note: "Each bush stands where someone photographed a yellow azalea, to within 12 m. The real grove has many more bushes, also violet, pink and white ones, but nobody has mapped them."
+    beds:
+      - outline: {bushes: grove}
+        plants: [[azalea, 1, sightings]]
+  - id: shade
+    name: Perennials under the trees
+    note: "The city's habitat map records planted perennials here, but not which ones."
+    beds:
+      - outline: {habitat: [2401F029761]}
+        name: Perennials south of the Rosengarten
+        plants: [[columbine, 1, sightings], [day_lily, 1, sightings], [loosestrife, 1, sightings], [bellflower, 1, sightings], [ladys_mantle, 1, sightings], [hemp_agrimony, 0.5, sightings]]
+      - outline: {habitat: [2401F029980, 2401F029733, 2401F029732]}
+        plants: [[hosta, 1, null], [fern, 1.4, null], [bigroot_geranium, 1.5, null], [ladys_mantle, 1, null], [solomons_seal, 0.8, null]]
+
+# Drawn by hand from the aerial photo (0.2 m pixels), EPSG:25833. Edges are good to about half a metre.
+traces:
+  luise_disc_north_middle: [[388993.0, 5819148.8],[388992.7, 5819148.2],[388992.2, 5819147.8],[388991.5, 5819147.8],[388990.9, 5819148.2],[388990.7, 5819148.8],[388990.9, 5819149.5],[388991.5, 5819149.9],[388992.2, 5819149.9],[388992.7, 5819149.5]]
+  luise_disc_south_middle: [[388982.7, 5819140.2],[388982.5, 5819139.5],[388981.9, 5819139.1],[388981.2, 5819139.1],[388980.6, 5819139.5],[388980.4, 5819140.2],[388980.6, 5819140.9],[388981.2, 5819141.3],[388981.9, 5819141.3],[388982.5, 5819140.9]]
+  luise_disc_north: [[388995.0, 5819148.8],[388994.8, 5819147.6],[388994.1, 5819146.6],[388993.1, 5819145.9],[388991.8, 5819145.6],[388990.6, 5819145.9],[388989.6, 5819146.6],[388988.9, 5819147.6],[388988.6, 5819148.8],[388988.9, 5819150.0],[388989.6, 5819151.1],[388990.6, 5819151.8],[388991.8, 5819152.0],[388993.1, 5819151.8],[388994.1, 5819151.1],[388994.8, 5819150.0]]
+  luise_disc_south: [[388985.0, 5819140.7],[388984.8, 5819139.4],[388984.0, 5819138.4],[388982.9, 5819137.7],[388981.6, 5819137.5],[388980.2, 5819137.7],[388979.1, 5819138.4],[388978.4, 5819139.4],[388978.1, 5819140.7],[388978.4, 5819141.9],[388979.1, 5819142.9],[388980.2, 5819143.6],[388981.6, 5819143.9],[388982.9, 5819143.6],[388984.0, 5819142.9],[388984.8, 5819141.9]]
+  luise_lilac: [[388987.0, 5819147.7],[388986.8, 5819146.7],[388986.3, 5819145.8],[388985.6, 5819145.3],[388984.7, 5819145.1],[388983.8, 5819145.3],[388983.0, 5819145.8],[388982.5, 5819146.7],[388982.3, 5819147.7],[388982.5, 5819148.7],[388983.0, 5819149.5],[388983.8, 5819150.1],[388984.7, 5819150.3],[388985.6, 5819150.1],[388986.3, 5819149.5],[388986.8, 5819148.7]]
+  luise_white_1: [[388991.1, 5819145.3],[388992.7, 5819145.1],[388994.9, 5819145.9],[388996.7, 5819144.0],[388997.7, 5819142.7],[388995.9, 5819142.0],[388994.6, 5819140.8],[388993.3, 5819140.5],[388992.3, 5819141.3],[388992.2, 5819142.7],[388991.7, 5819144.0]]
+  luise_white_2: [[388985.1, 5819140.5],[388985.0, 5819138.9],[388983.7, 5819137.0],[388985.1, 5819134.8],[388986.1, 5819133.5],[388987.2, 5819135.1],[388988.7, 5819136.1],[388989.2, 5819137.3],[388988.7, 5819138.4],[388987.4, 5819138.9],[388986.2, 5819139.7]]
+  luise_white_3: [[388997.0, 5819138.7],[388998.9, 5819139.7],[389000.5, 5819140.5],[389001.8, 5819138.4],[389001.0, 5819136.3],[388999.1, 5819135.1],[388998.2, 5819136.3],[388997.3, 5819137.3]]
+  luise_white_4: [[388990.2, 5819133.3],[388988.7, 5819131.7],[388987.6, 5819130.3],[388989.3, 5819128.5],[388991.6, 5819128.8],[388993.1, 5819130.4],[388992.3, 5819131.6],[388991.4, 5819132.7]]
+  luise_round_north: [[388999.9, 5819147.1],[388999.7, 5819146.4],[388999.2, 5819145.7],[388998.4, 5819145.3],[388997.5, 5819145.1],[388996.6, 5819145.3],[388995.9, 5819145.7],[388995.3, 5819146.4],[388995.2, 5819147.1],[388995.3, 5819147.9],[388995.9, 5819148.6],[388996.6, 5819149.0],[388997.5, 5819149.1],[388998.4, 5819149.0],[388999.2, 5819148.6],[388999.7, 5819147.9]]
+  luise_round_south: [[388983.7, 5819135.1],[388983.5, 5819134.1],[388983.1, 5819133.3],[388982.4, 5819132.8],[388981.7, 5819132.6],[388980.9, 5819132.8],[388980.2, 5819133.3],[388979.8, 5819134.1],[388979.7, 5819135.1],[388979.8, 5819136.0],[388980.2, 5819136.8],[388980.9, 5819137.3],[388981.7, 5819137.5],[388982.4, 5819137.3],[388983.1, 5819136.8],[388983.5, 5819136.0]]
+  luise_orange_north: [[388997.3, 5819144.8],[388998.9, 5819146.0],[389001.0, 5819146.3],[389002.9, 5819144.8],[389002.6, 5819142.9],[389001.0, 5819142.5],[389000.2, 5819140.9],[388998.9, 5819141.9]]
+  luise_orange_south: [[388984.2, 5819134.4],[388982.6, 5819133.2],[388981.8, 5819131.2],[388982.9, 5819129.0],[388984.7, 5819128.8],[388985.5, 5819130.3],[388987.2, 5819130.7],[388986.6, 5819132.2]]
+  luise_brown_north: [[388986.9, 5819149.9],[388988.6, 5819150.3],[388988.7, 5819147.5],[388987.9, 5819146.5],[388987.0, 5819146.7]]
+  luise_brown_south: [[388982.5, 5819146.4],[388984.2, 5819145.1],[388985.0, 5819144.7],[388984.2, 5819142.9],[388981.9, 5819143.9]]
+  luise_statue: [[389016.5, 5819109.3],[389013.7, 5819106.7],[389009.9, 5819106.9],[389007.3, 5819109.6],[389007.4, 5819113.4],[389010.2, 5819116.0],[389014.0, 5819115.9],[389016.6, 5819113.1]]
+  luise_west: [[388967.2, 5819143.7],[388969.8, 5819146.1],[388975.0, 5819147.4],[388974.7, 5819145.2],[388973.8, 5819140.9],[388973.5, 5819137.2],[388970.7, 5819138.5],[388968.4, 5819140.9]]
+  west_ring: [[387902.0, 5819822.8],[387907.1, 5819821.0],[387896.7, 5819792.3],[387891.7, 5819794.1]]
+  east_ring: [[387915.6, 5819816.5],[387920.7, 5819814.7],[387910.3, 5819786.0],[387905.3, 5819787.9]]
+  west_lawn: [[387902.7, 5819821.3],[387905.5, 5819820.3],[387895.7, 5819793.8],[387893.2, 5819794.8]]
+  east_lawn: [[387916.3, 5819815.0],[387919.2, 5819814.0],[387909.3, 5819787.5],[387906.8, 5819788.5]]
+  steppe: [[389455.3, 5819518.3],[389460.1, 5819522.1],[389467.8, 5819523.4],[389476.4, 5819521.6],[389482.2, 5819515.9],[389487.9, 5819506.3],[389488.9, 5819501.5],[389487.9, 5819493.8],[389487.0, 5819482.3],[389481.2, 5819475.6],[389473.5, 5819468.8],[389467.8, 5819467.9],[389460.1, 5819470.8],[389452.4, 5819472.2],[389449.5, 5819469.8],[389444.7, 5819472.7],[389447.6, 5819491.9],[389454.3, 5819496.7],[389458.6, 5819505.3],[389458.6, 5819511.1]]
+  ray_half_circle: [[387435.6, 5819030.2],[387438.9, 5819031.8],[387443.3, 5819031.5],[387446.3, 5819029.4],[387447.3, 5819026.1],[387446.8, 5819023.6]]
+  rose_quarter_1: [[388535.4, 5819430.1],[388535.0, 5819428.3],[388534.3, 5819426.7],[388533.3, 5819425.3],[388532.1, 5819424.0],[388530.7, 5819423.0],[388529.1, 5819422.2],[388527.4, 5819421.7],[388525.6, 5819421.5],[388525.9, 5819425.3],[388526.9, 5819425.4],[388527.9, 5819425.7],[388528.8, 5819426.2],[388529.7, 5819426.8],[388530.4, 5819427.5],[388531.0, 5819428.4],[388531.4, 5819429.3],[388531.7, 5819430.3]]
+  rose_ring_1: [[388529.8, 5819430.9],[388529.7, 5819430.2],[388529.3, 5819429.4],[388528.9, 5819428.8],[388528.4, 5819428.3],[388527.8, 5819427.8],[388527.1, 5819427.5],[388526.3, 5819427.3],[388525.6, 5819427.2],[388525.7, 5819428.5],[388526.2, 5819428.6],[388526.7, 5819428.8],[388527.1, 5819429.0],[388527.5, 5819429.3],[388527.9, 5819429.6],[388528.1, 5819430.0],[388528.4, 5819430.5],[388528.5, 5819431.0]]
+  rose_quarter_2: [[388524.1, 5819421.7],[388522.4, 5819422.1],[388520.8, 5819422.8],[388519.3, 5819423.7],[388518.1, 5819425.0],[388517.0, 5819426.4],[388516.3, 5819428.0],[388515.8, 5819429.7],[388515.6, 5819431.5],[388519.4, 5819431.2],[388519.5, 5819430.2],[388519.8, 5819429.2],[388520.3, 5819428.3],[388520.9, 5819427.4],[388521.6, 5819426.7],[388522.5, 5819426.1],[388523.4, 5819425.7],[388524.4, 5819425.4]]
+  rose_ring_2: [[388525.0, 5819427.3],[388524.2, 5819427.4],[388523.5, 5819427.7],[388522.9, 5819428.2],[388522.3, 5819428.7],[388521.9, 5819429.3],[388521.6, 5819430.0],[388521.4, 5819430.7],[388521.3, 5819431.5],[388522.6, 5819431.4],[388522.7, 5819430.9],[388522.8, 5819430.4],[388523.0, 5819430.0],[388523.3, 5819429.6],[388523.7, 5819429.2],[388524.1, 5819428.9],[388524.6, 5819428.7],[388525.1, 5819428.6]]
+  rose_quarter_3: [[388515.7, 5819432.9],[388516.1, 5819434.7],[388516.8, 5819436.3],[388517.8, 5819437.7],[388519.0, 5819439.0],[388520.5, 5819440.1],[388522.1, 5819440.8],[388523.8, 5819441.3],[388525.5, 5819441.5],[388525.3, 5819437.7],[388524.2, 5819437.6],[388523.3, 5819437.3],[388522.3, 5819436.8],[388521.5, 5819436.2],[388520.8, 5819435.5],[388520.2, 5819434.6],[388519.7, 5819433.7],[388519.5, 5819432.7]]
+  rose_ring_3: [[388521.3, 5819432.1],[388521.5, 5819432.9],[388521.8, 5819433.6],[388522.2, 5819434.2],[388522.8, 5819434.7],[388523.4, 5819435.2],[388524.1, 5819435.5],[388524.8, 5819435.7],[388525.6, 5819435.8],[388525.5, 5819434.5],[388525.0, 5819434.4],[388524.5, 5819434.3],[388524.0, 5819434.0],[388523.6, 5819433.7],[388523.3, 5819433.4],[388523.0, 5819433.0],[388522.8, 5819432.5],[388522.7, 5819432.0]]
+  rose_quarter_4: [[388527.0, 5819441.4],[388528.7, 5819440.9],[388530.3, 5819440.2],[388531.8, 5819439.3],[388533.1, 5819438.0],[388534.1, 5819436.6],[388534.9, 5819435.0],[388535.4, 5819433.3],[388535.5, 5819431.6],[388531.8, 5819431.8],[388531.7, 5819432.8],[388531.3, 5819433.8],[388530.9, 5819434.8],[388530.3, 5819435.6],[388529.5, 5819436.3],[388528.7, 5819436.9],[388527.7, 5819437.3],[388526.8, 5819437.6]]
+  rose_ring_4: [[388526.2, 5819435.8],[388526.9, 5819435.6],[388527.6, 5819435.3],[388528.3, 5819434.8],[388528.8, 5819434.3],[388529.3, 5819433.7],[388529.6, 5819433.0],[388529.8, 5819432.3],[388529.9, 5819431.5],[388528.5, 5819431.6],[388528.5, 5819432.1],[388528.3, 5819432.6],[388528.1, 5819433.0],[388527.8, 5819433.4],[388527.4, 5819433.8],[388527.0, 5819434.1],[388526.6, 5819434.3],[388526.1, 5819434.4]]
+  ray_1: [[387426.1, 5819048.2],[387428.3, 5819048.5],[387432.6, 5819034.3],[387431.3, 5819034.0]]
+  ray_2: [[387431.0, 5819050.4],[387434.3, 5819051.5],[387435.1, 5819049.0],[387435.9, 5819035.4],[387434.3, 5819035.4]]
+  ray_3: [[387437.5, 5819052.0],[387439.4, 5819052.9],[387441.6, 5819052.0],[387441.1, 5819043.0],[387439.9, 5819035.4],[387437.5, 5819035.4]]
+  ray_4: [[387444.2, 5819049.8],[387446.5, 5819050.7],[387448.4, 5819049.3],[387447.1, 5819045.7],[387443.3, 5819035.9],[387441.6, 5819036.2]]
+  ray_5: [[387451.0, 5819047.1],[387453.3, 5819046.8],[387452.5, 5819044.1],[387446.0, 5819034.3],[387444.6, 5819034.5]]
+  ray_6: [[387456.1, 5819043.3],[387458.8, 5819043.3],[387458.8, 5819041.9],[387449.3, 5819032.6],[387447.3, 5819032.6]]
+  ray_7: [[387461.0, 5819038.1],[387463.2, 5819038.1],[387462.9, 5819035.9],[387449.8, 5819029.4],[387449.0, 5819030.2]]
+  ray_8: [[387450.6, 5819026.9],[387461.8, 5819030.5],[387462.6, 5819027.7],[387451.2, 5819025.7]]
+  ray_9: [[387451.7, 5819023.6],[387462.3, 5819024.7],[387463.4, 5819022.8],[387452.0, 5819022.4]]
+  luise_plinth: [[389013.7, 5819111.3], [389013.2, 5819112.4], [389012.1, 5819112.9], [389011.0, 5819112.4], [389010.5, 5819111.3], [389011.0, 5819110.2], [389012.1, 5819109.7], [389013.2, 5819110.2]]
+
+# Lawns around the teahouse beds. The park outline leaves a hole there, so nothing else paints them.
+lawns: [w303671621, w303671622]
+
+# Clipped yew balls beside the teahouse beds, about 2 m wide in the same photo. Their height is estimated.
+yews: {width_m: 2, height_m: 1.7, places: [[387900.0, 5819820.2],[387898.3, 5819815.8],[387896.7, 5819811.2],[387895.0, 5819806.7],[387893.3, 5819802.3],[387891.6, 5819797.9],[387907.4, 5819817.5],[387905.6, 5819813.1],[387903.8, 5819808.7],[387902.1, 5819804.3],[387900.5, 5819799.8],[387899.0, 5819795.2],[387901.6, 5819824.9],[387904.1, 5819823.9],[387913.4, 5819815.3],[387911.6, 5819810.7],[387910.0, 5819806.3],[387908.4, 5819801.9],[387906.7, 5819797.4],[387903.5, 5819788.4],[387915.9, 5819799.2],[387907.3, 5819786.9]]}
+
+# Sightings of Rhododendron luteum through GBIF, all from Pl@ntNet, CC BY 4.0: record, east, north, stated accuracy in metres.
+# Records closer than 4 m to another one, or less exact than 12 m, are left out.
+bushes:
+  rockery: [[3954105267, 387840.7, 5819873.7, 6], [3954938527, 387855.8, 5819892.8, 6], [3957740904, 387822.5, 5819869.3, 8]]
+  grove: [[3952799994, 388678.8, 5819272.7, 3], [3997962826, 388659.4, 5819253.9, 4], [3954321784, 388686.1, 5819281.9, 4], [5109593571, 388737.7, 5819265.4, 5], [3960330394, 388861.4, 5819166.6, 5], [3998858780, 388858.8, 5819154.6, 6], [5110062791, 388672.7, 5819279.9, 6], [3959169978, 388666.8, 5819279.2, 6], [3959837489, 388848.4, 5819231.1, 9], [3998622250, 388858.7, 5819231.6, 9], [3998117765, 388959.7, 5819146.5, 9], [3955706282, 388853.6, 5819231.4, 10], [3956515764, 388668.6, 5819264.9, 11], [3998654924, 388671.9, 5819275.8, 12]]
