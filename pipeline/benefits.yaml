@@ -1,0 +1,55 @@
+# Carbon and cooling of the registered trees. Every number here comes from the source next to it.
+# Read docs/carbon-cooling.md before changing one.
+
+carbon:
+  carbon_share: 0.5      # of dry wood, as in the Berlin studies and i-Tree
+  co2_per_carbon: 3.667  # 44 / 12
+  # Dry mass above ground (kg) from trunk diameter d (cm) and height h (m), felled and weighed forest trees in Germany.
+  # Each part is [a, b, c, e] for a + b * d^c * x^e. x is the stump height for the first two parts, then the tree height.
+  # Vonderach, Kaendler and Dormann 2018, Annals of Forest Science 75:49, simple models
+  source: https://doi.org/10.1007/s13595-018-0728-4
+  stump_share: 0.01      # stump height as a share of the tree height
+  formulas:
+    beech:    {density: 0.58, thickest_cm: 85, stump: [[0, 0.0315, 2.1447, 0.7980], [0, 0.0040, 1.9184, 0.8076]],
+               tree: [[-4.6332, 0.0190, 2.0861, 0.9502], [0, 0.0013, 1.9596, 1.0990], [0, 0.4006, 2.3211, -0.7636]]}
+    oak:      {density: 0.58, thickest_cm: 95, stump: [[0, 0.0363, 2.0657, 0.7721], [0, 0.0158, 1.7910, 0.9032]],
+               tree: [[-3.9731, 0.0223, 2.1012, 0.8647], [0, 0.0043, 1.9437, 0.9576], [0, 0.3028, 2.1945, -0.6882]]}
+    sycamore: {density: 0.52, thickest_cm: 56, stump: [[-0.9368, 0.0529, 1.9653, 0.6640], [-0.1469, 0.0120, 1.7668, 0.6883]],
+               tree: [[0, 0.0171, 2.0527, 0.9476], [0, 0.0039, 2.0204, 0.7584], [0, 0.0416, 2.1138, 0]]}
+    ash:      {density: 0.57, thickest_cm: 76, stump: [[1.1307, 0.0054, 2.6680, 0.9223], [0, 0.0434, 1.4611, 0.9111]],
+               tree: [[0, 0.0171, 2.0198, 1.0356], [0, 0.0005, 1.7454, 1.7454], [0, 0.1024, 1.9711, 0]]}
+    pine:     {density: 0.42, thickest_cm: 70, stump: [[0, 0.0624, 1.9322, 1.0414], [0, 0.0077, 1.8127, 0.8732]],
+               tree: [[0, 0.0173, 2.0072, 0.9140], [0, 0.0055, 2.0108, 0.5374], [0, 0.1316, 2.4440, -0.9490], [0, 0.1484, 2.3320, -1.2026]]}
+  own_formula: {Fagus: beech, Quercus: oak, Acer: sycamore, Fraxinus: ash, Pinus: pine}
+  conifers: [Larix, Taxodium, Metasequoia, Taxus, Thuja, Sequoiadendron, Tsuga]   # pine formula, the rest beech
+  # Other genera borrow a formula, scaled by the density of their wood (t per m3).
+  # IPCC Good Practice Guidance for LULUCF 2003, table 3A.1.9-1
+  density_source: https://www.ipcc-nggip.iges.or.jp/public/gpglulucf/gpglulucf_files/Chp3/Anx_3A_1_Data_Tables.pdf
+  densities: {Alnus: 0.45, Betula: 0.51, Carpinus: 0.63, Castanea: 0.48, Juglans: 0.53, Populus: 0.35, Prunus: 0.49,
+              Salix: 0.45, Tilia: 0.43, Larix: 0.46, Thuja: 0.31, Tsuga: 0.42}
+  other_broadleaf: 0.51  # the median of the 13 broadleaves in that table
+  other_conifer: 0.42    # unscaled pine
+  # Trees standing in the open weigh less than forest trees of the same trunk. Understanding i-Tree 2023, NRS-GTR-200
+  open_grown: 0.8
+  open_grown_source: https://doi.org/10.2737/NRS-GTR-200-2023
+  # A second formula from other trees, ln(kg) = a + b * ln(cm): mixed hardwoods, Jenkins 2003, as used for Berlin
+  # by Schreyer et al. 2014, https://doi.org/10.3390/rs61110636
+  second_formula: [-2.48, 2.4835]
+  classes: [0, 200, 500, 1000, 2000]          # kg of carbon
+  colours: ["#eeb168", "#dd8a2e", "#b5541c", "#7a2a12", "#3a0f08"]
+
+cooling:
+  # Water given off by the leaves, litres per m2 of crown on an average day from mid-May to October
+  litres_per_m2: [0.7, 1.7]
+  # 0.7: lime trees on Munich streets 2016, 1.9 kW from 9:00 to 18:00 at 35 m2 of crown (Rahman et al. 2019,
+  #      https://doi.org/10.1007/s11252-019-00853-x), and the lowest of five beech plots in Luxembourg,
+  #      115 mm in 173 days (Renner et al. 2016, https://doi.org/10.5194/hess-20-2063-2016)
+  # 1.7: beech forests in Germany, up to 300 mm a year (Schipka et al. 2005, quoted by Renner et al.), in 173 days
+  kwh_per_litre: 0.68    # heat that evaporates one litre, 2.45 MJ
+  widest_crown_m: 25     # the widest crown in the register; no estimate goes beyond it
+  classes: [0, 10, 25, 50, 100]               # m2 of crown
+  colours: ["#a6dcd2", "#5fb8ad", "#2b8c86", "#14605f", "#07393b"]   # not blue, which is the ponds
+  # The city's own water balance, to compare with
+  layers:
+    water_balance: [ua_wasserhaushalt_2022, "ua_wasserhaushalt_2022:g_wasserhaushalt_mitvg_2022", code]
+  summer_days: 184       # May to October
