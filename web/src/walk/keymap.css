@@ -1,0 +1,26 @@
+/* The key map stands above the buttons for turning and is as wide as they are. On a wide screen it can be larger. */
+.walkpad .aside { display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+.walkpad .aside > * { pointer-events: auto; }
+.walkpad #key-map { position: relative; display: block; width: 180px; height: 180px; overflow: hidden; padding: 0; border: 3px solid #f9f7f0e6; border-radius: 24px; background: var(--paper); box-shadow: var(--lift); touch-action: manipulation; }
+#key-map canvas, .parkmap canvas { display: block; }
+.walker { position: absolute; translate: -50% -50%; pointer-events: none; }
+#key-map .north { position: absolute; top: 3px; left: 50%; translate: -50%; padding: 0 5px; border-radius: 8px; background: #f7f4ecd9; font-size: 11.5px; font-weight: 600; line-height: 16px; }
+.parkmap { position: absolute; z-index: 3; top: 50%; left: 50%; translate: -50% -50%; width: min(980px, calc(100% - 2 * var(--edge))); overflow: hidden; }
+.parkmap header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px 12px 18px; }
+.parkmap header p { display: grid; margin: 0; }
+.parkmap header b { font: 500 19px/1.25 var(--serif); }
+.parkmap header span { color: var(--soft); font-size: 13.5px; }
+.parkmap .sheet { overflow: auto hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.parkmap .sheet > div { position: relative; cursor: pointer; }
+@media (max-width: 760px) {
+  .walkpad #key-map { width: 120px; height: 120px; }
+  .parkmap header .iconic { width: 44px; height: 44px; }
+}
+/* An open panel leaves the walk little room, so it borrows from the phone */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .stage:has(.side) .walkbar .date { display: none; }
+  .stage:has(.side) .walkbar .where { flex: 1; min-width: 0; }
+  .stage:has(.side) .walkbar .timebar.open { width: min(400px, calc(100vw - 420px)); }
+  .stage:has(.side) .walkpad #key-map { width: 120px; height: 120px; }
+  .stage:has(.side) .walkhelp { top: calc(var(--edge) + 58px); bottom: auto; max-width: calc(100% - 2 * var(--edge)); }
+}
