@@ -1,0 +1,715 @@
+{
+  "built": "2026-12-23",
+  "stats": {
+    "park_area_ha": 180.2,
+    "cover_ha": {
+      "water": 10.5,
+      "woodland": 103.9,
+      "shrubs": 10.2,
+      "grass": 42.1,
+      "other": 13.6
+    },
+    "cover_percent": {
+      "water": 5.8,
+      "woodland": 57.6,
+      "shrubs": 5.6,
+      "grass": 23.3,
+      "other": 7.6
+    },
+    "path_km": 50.5,
+    "path_km_by_surface": {
+      "unpaved": 20.8,
+      "gravel": 12.24,
+      "paving_stones": 8.63,
+      "dirt": 3.83,
+      "paved": 3.71,
+      "not recorded": 1.3
+    },
+    "trees_mapped": 13689,
+    "trees_by_genus": {
+      "Quercus": 3622,
+      "Acer": 3299,
+      "Fagus": 2448,
+      "Tilia": 1355,
+      "Carpinus": 1029,
+      "Alnus": 334,
+      "Fraxinus": 307,
+      "Betula": 294,
+      "Aesculus": 234,
+      "Ulmus": 162,
+      "Platanus": 85,
+      "Robinia": 62,
+      "Pinus": 49,
+      "Prunus": 45,
+      "Populus": 43,
+      "Ailanthus": 43,
+      "Gleditsia": 33,
+      "Taxodium": 30,
+      "Salix": 23,
+      "Liquidambar": 23,
+      "Crataegus": 19,
+      "Larix": 19,
+      "Metasequoia": 15,
+      "Celtis": 15,
+      "Ginkgo": 12,
+      "Malus": 11,
+      "Gymnocladus": 9,
+      "Pterocarya": 7,
+      "Sorbus": 5,
+      "Parrotia": 5,
+      "Taxus": 5,
+      "Pyrus": 5,
+      "Cercidiphyllum": 4,
+      "Liriodendron": 4,
+      "Thuja": 4,
+      "Sophora": 4,
+      "Koelreuteria": 4,
+      "Davidia": 3,
+      "Ilex": 3,
+      "Sequoiadendron": 2,
+      "Tsuga": 2,
+      "Catalpa": 2,
+      "Castanea": 2,
+      "Corylus": 2,
+      "Juglans": 1,
+      "Cornus": 1,
+      "Morus": 1,
+      "Mespilus": 1,
+      "Paulownia": 1,
+      "Tetradium": 1
+    },
+    "trees_with": {
+      "species": 13689,
+      "planted": 13677,
+      "height_m": 13651,
+      "trunk_cm": 13684,
+      "crown_m": 2009
+    },
+    "tree_height_median_m": 22.0,
+    "official_parcels_ha": 169.7,
+    "woodland_without_register_ha": 13.4,
+    "furniture": {
+      "Bench": 460,
+      "Lamp": 348,
+      "Waste basket": 275,
+      "Information board": 79,
+      "Artwork": 38,
+      "Toilets": 1
+    },
+    "terrain": {
+      "height_min_m": 30.8,
+      "height_max_m": 43.0,
+      "height_p5_m": 32.1,
+      "height_p95_m": 34.3,
+      "slope_classes": [
+        {
+          "label": "0 to 2%",
+          "colour": "#f3efdf",
+          "percent": 51.3
+        },
+        {
+          "label": "2 to 5%",
+          "colour": "#e3c98a",
+          "percent": 33.0
+        },
+        {
+          "label": "5 to 10%",
+          "colour": "#cf8a45",
+          "percent": 10.9
+        },
+        {
+          "label": "Over 10%",
+          "colour": "#8f3b1f",
+          "percent": 4.8
+        }
+      ]
+    },
+    "canopy": {
+      "canopy_from_m": 5,
+      "canopy_percent": 74.0,
+      "compare_from_m": 3,
+      "compare_percent": 75.4,
+      "gap_canopy_percent": 92.3,
+      "height_classes": [
+        {
+          "label": "0 to 1 m",
+          "colour": "#eef0cf",
+          "percent": 17.8
+        },
+        {
+          "label": "1 to 5 m",
+          "colour": "#c5d68a",
+          "percent": 3.3
+        },
+        {
+          "label": "5 to 10 m",
+          "colour": "#7fb069",
+          "percent": 4.4
+        },
+        {
+          "label": "10 to 20 m",
+          "colour": "#2f7d4f",
+          "percent": 31.3
+        },
+        {
+          "label": "Over 20 m",
+          "colour": "#0b3d2e",
+          "percent": 38.3
+        }
+      ],
+      "flown": "August 2020"
+    },
+    "buildings": {
+      "count": 6766,
+      "named": 362,
+      "tallest_m": 118.2,
+      "treetop_roofs": 331
+    },
+    "scene": {
+      "estimated_trees": 6126,
+      "crown_per_height": 0.45,
+      "crown_ratio_from_trees": 2009
+    },
+    "climate": {
+      "shade": {
+        "day": "2026-06-21",
+        "from_hour": 6,
+        "to_hour": 20,
+        "crown_from": 0.25,
+        "hours": [
+          {
+            "hour": 6,
+            "sun_elevation": 9,
+            "land_percent": 99.1,
+            "path_percent": 99.5,
+            "bench_percent": 99.6,
+            "building_percent": 5.3
+          },
+          {
+            "hour": 7,
+            "sun_elevation": 17,
+            "land_percent": 97.2,
+            "path_percent": 98.1,
+            "bench_percent": 98.0,
+            "building_percent": 1.7
+          },
+          {
+            "hour": 8,
+            "sun_elevation": 26,
+            "land_percent": 94.6,
+            "path_percent": 94.8,
+            "bench_percent": 95.0,
+            "building_percent": 1.0
+          },
+          {
+            "hour": 9,
+            "sun_elevation": 35,
+            "land_percent": 91.9,
+            "path_percent": 91.2,
+            "bench_percent": 90.4,
+            "building_percent": 0.6
+          },
+          {
+            "hour": 10,
+            "sun_elevation": 44,
+            "land_percent": 89.2,
+            "path_percent": 87.6,
+            "bench_percent": 85.2,
+            "building_percent": 0.4
+          },
+          {
+            "hour": 11,
+            "sun_elevation": 52,
+            "land_percent": 87.1,
+            "path_percent": 85.1,
+            "bench_percent": 82.2,
+            "building_percent": 0.3
+          },
+          {
+            "hour": 12,
+            "sun_elevation": 58,
+            "land_percent": 85.4,
+            "path_percent": 83.1,
+            "bench_percent": 77.4,
+            "building_percent": 0.2
+          },
+          {
+            "hour": 13,
+            "sun_elevation": 61,
+            "land_percent": 84.8,
+            "path_percent": 82.5,
+            "bench_percent": 78.9,
+            "building_percent": 0.2
+          },
+          {
+            "hour": 14,
+            "sun_elevation": 59,
+            "land_percent": 85.4,
+            "path_percent": 83.7,
+            "bench_percent": 80.9,
+            "building_percent": 0.2
+          },
+          {
+            "hour": 15,
+            "sun_elevation": 54,
+            "land_percent": 87.1,
+            "path_percent": 85.9,
+            "bench_percent": 81.1,
+            "building_percent": 0.3
+          },
+          {
+            "hour": 16,
+            "sun_elevation": 46,
+            "land_percent": 88.9,
+            "path_percent": 88.5,
+            "bench_percent": 87.4,
+            "building_percent": 0.6
+          },
+          {
+            "hour": 17,
+            "sun_elevation": 38,
+            "land_percent": 91.6,
+            "path_percent": 91.6,
+            "bench_percent": 90.2,
+            "building_percent": 0.9
+          },
+          {
+            "hour": 18,
+            "sun_elevation": 29,
+            "land_percent": 94.1,
+            "path_percent": 94.3,
+            "bench_percent": 93.3,
+            "building_percent": 1.4
+          },
+          {
+            "hour": 19,
+            "sun_elevation": 20,
+            "land_percent": 96.7,
+            "path_percent": 97.2,
+            "bench_percent": 97.0,
+            "building_percent": 2.1
+          },
+          {
+            "hour": 20,
+            "sun_elevation": 11,
+            "land_percent": 98.8,
+            "path_percent": 99.0,
+            "bench_percent": 99.6,
+            "building_percent": 4.6
+          }
+        ],
+        "sun_classes": [
+          {
+            "label": "0 to 2 h",
+            "colour": "#24405e",
+            "percent": 78.7
+          },
+          {
+            "label": "2 to 4 h",
+            "colour": "#5b7f95",
+            "percent": 7.4
+          },
+          {
+            "label": "4 to 7 h",
+            "colour": "#c9cdb0",
+            "percent": 7.4
+          },
+          {
+            "label": "7 to 10 h",
+            "colour": "#f2c75c",
+            "percent": 4.5
+          },
+          {
+            "label": "Over 10 h",
+            "colour": "#e07b28",
+            "percent": 2.0
+          }
+        ],
+        "crown_from_check": [
+          {
+            "crown_from": 0,
+            "land_percent_14": 86.8
+          },
+          {
+            "crown_from": 0.5,
+            "land_percent_14": 82.7
+          }
+        ],
+        "benches": 460
+      },
+      "heat": {
+        "model": {
+          "classes": [
+            {
+              "label": "Under 25 °C",
+              "colour": "#2f6f9f",
+              "percent": 1.8
+            },
+            {
+              "label": "25 to 27 °C",
+              "colour": "#8fb8b0",
+              "percent": 80.7
+            },
+            {
+              "label": "27 to 30 °C",
+              "colour": "#f3dc8c",
+              "percent": 6.8
+            },
+            {
+              "label": "30 to 33 °C",
+              "colour": "#ee9a45",
+              "percent": 8.7
+            },
+            {
+              "label": "Over 33 °C",
+              "colour": "#b93a26",
+              "percent": 2.1
+            }
+          ],
+          "shady_c": 26.3,
+          "sunny_c": 32.2,
+          "park_c": 27.0,
+          "around_c": 31.2
+        },
+        "measured": {
+          "classes": [
+            {
+              "label": "Under −1 °C",
+              "colour": "#2f6f9f",
+              "percent": 14.5
+            },
+            {
+              "label": "−1 to 0 °C",
+              "colour": "#8fb8b0",
+              "percent": 38.9
+            },
+            {
+              "label": "0 to 1 °C",
+              "colour": "#f3dc8c",
+              "percent": 31.2
+            },
+            {
+              "label": "1 to 2 °C",
+              "colour": "#ee9a45",
+              "percent": 9.0
+            },
+            {
+              "label": "Over 2 °C",
+              "colour": "#b93a26",
+              "percent": 6.4
+            }
+          ],
+          "days": [
+            "2018-06-14",
+            "2018-07-16",
+            "2018-07-23",
+            "2019-06-17",
+            "2019-06-24",
+            "2019-07-26",
+            "2020-06-03",
+            "2020-08-06",
+            "2021-07-15",
+            "2021-07-24"
+          ],
+          "cell_m": 90,
+          "cells_compared": 98,
+          "sun_link_r": 0.39,
+          "sunny_minus_shady_c": 1.5,
+          "sunny_cells": 6,
+          "shady_cells": 59,
+          "around_c": 3.3
+        },
+        "around_m": 250
+      }
+    }
+  },
+  "bbox": [
+    13.31,
+    52.494,
+    13.4,
+    52.532
+  ],
+  "rasters": {
+    "zooms": [
+      12,
+      13,
+      14
+    ],
+    "slope_corners": [
+      [
+        13.329825228578091,
+        52.52105616582657
+      ],
+      [
+        13.378743691927795,
+        52.52105616582657
+      ],
+      [
+        13.378743691927795,
+        52.508160540959
+      ],
+      [
+        13.329825228578091,
+        52.508160540959
+      ]
+    ],
+    "vegetation_height_corners": [
+      [
+        13.32408947592891,
+        52.52444982320002
+      ],
+      [
+        13.383714903869432,
+        52.52444982320002
+      ],
+      [
+        13.383714903869432,
+        52.50475857312469
+      ],
+      [
+        13.32408947592891,
+        52.50475857312469
+      ]
+    ],
+    "aerial": [
+      {
+        "file": "aerial_0.jpg",
+        "box": [
+          1483721.8330381468,
+          6892321.8616295755,
+          1485632.817630098,
+          6894974.224210227
+        ],
+        "corners": [
+          [
+            13.3285,
+            52.52149999999999
+          ],
+          [
+            13.345666666666666,
+            52.52149999999999
+          ],
+          [
+            13.345666666666666,
+            52.507000000000005
+          ],
+          [
+            13.3285,
+            52.507000000000005
+          ]
+        ]
+      },
+      {
+        "file": "aerial_1.jpg",
+        "box": [
+          1485632.817630098,
+          6892321.8616295755,
+          1487543.8022220493,
+          6894974.224210227
+        ],
+        "corners": [
+          [
+            13.345666666666666,
+            52.52149999999999
+          ],
+          [
+            13.362833333333334,
+            52.52149999999999
+          ],
+          [
+            13.362833333333334,
+            52.507000000000005
+          ],
+          [
+            13.345666666666666,
+            52.507000000000005
+          ]
+        ]
+      },
+      {
+        "file": "aerial_2.jpg",
+        "box": [
+          1487543.8022220493,
+          6892321.8616295755,
+          1489454.7868140005,
+          6894974.224210227
+        ],
+        "corners": [
+          [
+            13.362833333333334,
+            52.52149999999999
+          ],
+          [
+            13.379999999999999,
+            52.52149999999999
+          ],
+          [
+            13.379999999999999,
+            52.507000000000005
+          ],
+          [
+            13.362833333333334,
+            52.507000000000005
+          ]
+        ]
+      }
+    ],
+    "shade_corners": [
+      [
+        13.331380936224145,
+        52.52012264550084
+      ],
+      [
+        13.377316325772533,
+        52.52012264550084
+      ],
+      [
+        13.377316325772533,
+        52.509046928895486
+      ],
+      [
+        13.331380936224145,
+        52.509046928895486
+      ]
+    ],
+    "sun_hours_corners": [
+      [
+        13.331380936224145,
+        52.52012264550084
+      ],
+      [
+        13.377316325772533,
+        52.52012264550084
+      ],
+      [
+        13.377316325772533,
+        52.509046928895486
+      ],
+      [
+        13.331380936224145,
+        52.509046928895486
+      ]
+    ],
+    "heat_model_corners": [
+      [
+        13.324100611056105,
+        52.524447727551006
+      ],
+      [
+        13.383726031704493,
+        52.524447727551006
+      ],
+      [
+        13.383726031704493,
+        52.50475648292773
+      ],
+      [
+        13.324100611056105,
+        52.50475648292773
+      ]
+    ],
+    "heat_measured_corners": [
+      [
+        13.324021815449042,
+        52.52459158392701
+      ],
+      [
+        13.384403586894887,
+        52.52459158392701
+      ],
+      [
+        13.384403586894887,
+        52.504351055043415
+      ],
+      [
+        13.324021815449042,
+        52.504351055043415
+      ]
+    ]
+  },
+  "trees_revised": "2026-04-09",
+  "satellite": {
+    "id": "S2A_33UUU_20260827_0_L2A",
+    "date": "2026-08-27",
+    "corners": [
+      [
+        13.309999999999999,
+        52.53199999999998
+      ],
+      [
+        13.399999999999999,
+        52.53199999999998
+      ],
+      [
+        13.399999999999999,
+        52.49399999999999
+      ],
+      [
+        13.309999999999999,
+        52.49399999999999
+      ]
+    ]
+  },
+  "sources": [
+    {
+      "name": "Berlin tree register",
+      "release": "revised 2026-04-09",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, Baumbestand Berlin"
+    },
+    {
+      "name": "Berlin terrain model",
+      "release": "revised 2025-12-18",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, ATKIS DGM"
+    },
+    {
+      "name": "Berlin vegetation heights",
+      "release": "flown August 2020",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, Vegetationshöhen 2020 (Umweltatlas)"
+    },
+    {
+      "name": "Berlin 3D buildings (LoD2)",
+      "release": "revised 2026-03-26",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, 3D-Gebäudemodelle LoD2"
+    },
+    {
+      "name": "Berlin aerial photo",
+      "release": "summer 2025",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, TrueDOP20RGB 2025"
+    },
+    {
+      "name": "Berlin public lighting",
+      "release": "downloaded 2026-12-24",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, Öffentliche Beleuchtung"
+    },
+    {
+      "name": "Berlin climate analysis 2022",
+      "release": "modelled, published June 2024",
+      "licence": "Datenlizenz Deutschland Zero 2.0",
+      "attribution": "Geoportal Berlin, Klimaanalysekarten 2022 (Umweltatlas)"
+    },
+    {
+      "name": "Landsat 8 thermal band",
+      "release": "10 clear summer days, 2018 to 2021",
+      "licence": "public domain",
+      "attribution": "Landsat 8 courtesy of the U.S. Geological Survey"
+    },
+    {
+      "name": "OpenStreetMap via Overture Maps",
+      "release": "release 2026-12-16.0",
+      "licence": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors, Overture Maps Foundation"
+    },
+    {
+      "name": "Sentinel-2 L2A",
+      "release": "scene S2A_33UUU_20260827_0_L2A",
+      "licence": "Copernicus open licence",
+      "attribution": "Contains modified Copernicus Sentinel data 2026"
+    }
+  ]
+}
