@@ -1,0 +1,12 @@
+/* The bar with one button per summer. The height of each blue bar is the rain that fell. */
+.summers { display: grid; grid-template-columns: 1.5fr repeat(9, 1fr); gap: 3px; margin-top: 2px; }
+.summers button { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 3px; height: 60px; padding: 0 0 3px; border: 1px solid transparent; border-radius: var(--round); background: none; font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.summers button:first-child { justify-content: center; padding: 0 2px; border-color: var(--line); }
+.summers button:hover { background: var(--hover); }
+.summers button[aria-pressed="true"] { background: var(--forest); color: var(--on-forest); }
+.summers .rain { display: flex; align-items: flex-end; width: 13px; height: 34px; }
+.summers .rain i { width: 100%; border: 0; border-radius: 2px 2px 0 0; background: #8fa9c4; }
+.summers .dry i { background: #c98a35; }
+.summers .wet i { background: #2f6fb0; }
+.summers [aria-pressed="true"] .rain i { box-shadow: 0 0 0 1px var(--on-forest); }
+@media (max-width: 1080px) { .summers { grid-template-columns: 2fr repeat(9, 1fr); gap: 2px; } .summers button:first-child { font-size: 12px; } }
