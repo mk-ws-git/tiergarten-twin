@@ -3,34 +3,35 @@
 /** Metres from each cell to the nearest edge of the shape: positive inside, negative outside, cut off at `most`. */
 export function edgeDistance(inside: Uint8Array, width: number, height: number, cell: number, most: number): Float32Array {
   const to = (wanted: number) => {
-    const d = Float32Array.from(inside, (v) => (v === wanted ? 0 : most + cell));
+    const d = new Float32Array(inside.length);
+    for (let i = 0; i < d.length; i++) d[i] = inside[i] === wanted ? 0 : most + cell;
     const diagonal = cell * Math.SQRT2;
-    // One sweep down and one up carry the distance from cell to cell
-    const sweep = (from: number, end: number, step: number) => {
-      for (let y = from; y !== end; y += step) {
-        for (let x = step > 0 ? 0 : width - 1; x >= 0 && x < width; x += step) {
-          const i = y * width + x;
+    // One sweep down and one up carry the distance from cell to cell. Written plainly, because it runs over millions of cells
+    for (const step of [1, -1]) {
+      const [top, left] = step > 0 ? [0, 0] : [height - 1, width - 1];
+      for (let row = 0; row < height; row++) {
+        const start = (top + step * row) * width + left;
+        for (let column = 0; column < width; column++) {
+          const i = start + step * column;
           let best = d[i];
           if (best === 0) continue;
-          const back = x - step;
-          if (back >= 0 && back < width) best = Math.min(best, d[i - step] + cell);
-          const above = i - step * width;
-          if (y !== from) {
+          if (column > 0) best = Math.min(best, d[i - step] + cell);
+          if (row > 0) {
+            const above = i - step * width;
             best = Math.min(best, d[above] + cell);
-            if (x > 0) best = Math.min(best, d[above - 1] + diagonal);
-            if (x < width - 1) best = Math.min(best, d[above + 1] + diagonal);
+            if (column > 0) best = Math.min(best, d[above - step] + diagonal);
+            if (column < width - 1) best = Math.min(best, d[above + step] + diagonal);
           }
           d[i] = best;
         }
       }
-    };
-    sweep(0, height, 1);
-    sweep(height - 1, -1, -1);
+    }
     return d;
   };
   const [out, into] = [to(1), to(0)];
   // The edge runs between two cells, half a cell from the middle of each
-  return out.map((away, i) => (inside[i] ? Math.min(most, into[i] - cell / 2) : -Math.min(most, away - cell / 2)));
+  for (let i = 0; i < out.length; i++) out[i] = inside[i] ? Math.min(most, into[i] - cell / 2) : -Math.min(most, out[i] - cell / 2);
+  return out;
 }
 
 /** The mean of each cell's surroundings, which rounds off corners. */

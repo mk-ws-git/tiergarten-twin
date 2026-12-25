@@ -5,6 +5,7 @@
 
 /** Id, height, name, kind, roof colour from the aerial photo, whose look it shares, height estimated? */
 export type BuildingRecord = [string, number, string | null, Kind, string, number, 0 | 1];
+/** Both texts are packed. The vertices have four columns: east, north and up in steps of `step_m`, and the building's number. */
 export interface BuildingFile { step_m: number; vertices: string; triangles: string; buildings: BuildingRecord[] }
 /** home, office, public building, hall, church, canopy, memorial, bridge, small structure */
 export type Kind = "h" | "o" | "p" | "l" | "k" | "c" | "m" | "b" | "s";
@@ -21,7 +22,24 @@ export interface Walls {
 /** Steeper than this, a surface is a wall. */
 const WALL = 0.2;
 
-export function layOutWalls(vertices: Int16Array, triangles: Uint32Array, gone: Set<number>): Walls {
+/** Reads numbers that `squeeze` in the pipeline packed: steps from one to the next, column by column, with equal bytes together. One row per entry. */
+export function unsqueeze(text: string, columns: number): Int32Array {
+  const bytes = atob(text);
+  const count = bytes.length / 4;
+  const rows = count / columns;
+  const out = new Int32Array(count);
+  for (let c = 0, i = 0; c < columns; c++) {
+    let value = 0;
+    for (let row = 0; row < rows; row++, i++) {
+      const whole = bytes.charCodeAt(i) | (bytes.charCodeAt(count + i) << 8) | (bytes.charCodeAt(2 * count + i) << 16) | (bytes.charCodeAt(3 * count + i) << 24);
+      value += (whole >>> 1) ^ -(whole & 1);
+      out[row * columns + c] = value;
+    }
+  }
+  return out;
+}
+
+export function layOutWalls(vertices: Int32Array, triangles: Int32Array, gone: Set<number>): Walls {
   const corners: number[] = [];
   const walls: number[] = [];
   const index: number[] = [];
@@ -87,7 +105,7 @@ export function layOutWalls(vertices: Int16Array, triangles: Uint32Array, gone: 
 }
 
 /** Where a sloping edge begins: under a gable, windows end at the eaves. Infinity for a level top. */
-function eaves(triangles: Uint32Array, from: number, to: number, along: (c: number) => number, up: (c: number) => number, bottom: number): number {
+function eaves(triangles: Int32Array, from: number, to: number, along: (c: number) => number, up: (c: number) => number, bottom: number): number {
   const edges = new Map<string, [number, number]>();
   for (let i = from; i < to; i++) {
     const [a, b] = [triangles[i], triangles[i % 3 === 2 ? i - 2 : i + 1]];

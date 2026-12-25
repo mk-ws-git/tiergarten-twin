@@ -1,7 +1,5 @@
 """Tests for the 3D data: small shapes with known answers."""
 
-import base64
-
 import numpy as np
 import pytest
 from pyproj import Transformer
@@ -34,8 +32,8 @@ def test_packed_buildings_start_at_their_own_ground() -> None:
         "estimated": False,
     }
     packed = buildings.pack([record] * 2, (90, 190))
-    points = np.frombuffer(base64.b64decode(packed["vertices"]), "<i2").reshape(-1, 4)
-    index = np.frombuffer(base64.b64decode(packed["triangles"]), "<u4").reshape(-1, 3)
+    points = buildings.unsqueeze(packed["vertices"], 4)
+    index = buildings.unsqueeze(packed["triangles"], 1).reshape(-1, 3)
     second = points[index[1]]
     assert set(second[:, 3]) == {1}
     assert {tuple(p) for p in second[:, :3] * packed["step_m"]} == {

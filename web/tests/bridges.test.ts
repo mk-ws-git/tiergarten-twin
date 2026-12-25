@@ -71,7 +71,7 @@ test("ways are cut where a span is open", () => {
 });
 
 test("the replaced blocks exist in the city model", () => {
-  const { buildings } = JSON.parse(readFileSync(new URL("../public/data/buildings_3d.json", import.meta.url), "utf8"));
+  const { buildings } = JSON.parse(readFileSync(new URL("../public/data/city_model.json", import.meta.url), "utf8"));
   const known = new Set(buildings.map(([id]: [string]) => id));
   for (const { name, replaces } of BRIDGES) for (const id of replaces) assert.ok(known.has(id), `${name}: ${id}`);
 });

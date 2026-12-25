@@ -71,17 +71,30 @@ export class Cover {
       }
       return pen.getImageData(0, 0, width, height).data;
     };
-    const channel = (from: Uint8ClampedArray, c: number) => Uint8Array.from({ length: width * height }, (_, i) => (from[i * 4 + c] > 127 ? 1 : 0));
+    const channel = (from: Uint8ClampedArray, c: number) => {
+      const out = new Uint8Array(width * height);
+      for (let i = 0; i < out.length; i++) out[i] = from[i * 4 + c] > 127 ? 1 : 0;
+      return out;
+    };
     const shapes = read([[park, "#f00"]]);
     const parkEdge = edgeDistance(channel(shapes, 0), width, height, cell, REACH);
     const wet = read([[water, "#f00"]]);
     const shore = soften(edgeDistance(channel(wet, 0), width, height, cell, REACH), width, height, 1);
     // Later areas cover earlier ones, as on the map
     const plants = read([[lawn, "#0f0"], [shrubs, "#008"], [wood, "#00f"]]);
-    const [grass, trees] = [1, 2].map((c) => soften(Float32Array.from({ length: width * height }, (_, i) => plants[i * 4 + c]), width, height, 1));
+    const [grass, trees] = [1, 2].map((c) => {
+      const values = new Float32Array(width * height);
+      for (let i = 0; i < values.length; i++) values[i] = plants[i * 4 + c];
+      return soften(values, width, height, 1);
+    });
     const data = new Uint8Array(width * height * 4);
     const signed = (metres: number) => Math.round(127.5 + (metres / REACH) * 127.5);
-    for (let i = 0; i < width * height; i++) data.set([signed(shore[i]), grass[i], trees[i], signed(parkEdge[i])], i * 4);
+    for (let i = 0; i < width * height; i++) {
+      data[i * 4] = signed(shore[i]);
+      data[i * 4 + 1] = grass[i];
+      data[i * 4 + 2] = trees[i];
+      data[i * 4 + 3] = signed(parkEdge[i]);
+    }
     this.picture = new THREE.DataTexture(data, width, height);
     this.picture.magFilter = THREE.LinearFilter;
     this.picture.minFilter = THREE.LinearMipmapLinearFilter;

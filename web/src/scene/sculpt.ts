@@ -50,7 +50,12 @@ export class Sculptor {
     }
     const { r, g, b } = new THREE.Color(colour);
     const paint = new Float32Array(count * 4);
-    for (let i = 0; i < count; i++) paint.set([r, g, b, shine], i * 4);
+    for (let i = 0; i < paint.length; i += 4) {
+      paint[i] = r;
+      paint[i + 1] = g;
+      paint[i + 2] = b;
+      paint[i + 3] = shine;
+    }
     part.setAttribute("paint", new THREE.BufferAttribute(paint, 4));
     this.parts.push(part);
   }
@@ -75,10 +80,12 @@ export class Sculptor {
     const shape = this.finish();
     const { normal, paint } = shape.attributes;
     const small = new Int8Array(normal.count * 4);
-    for (let i = 0; i < normal.count; i++) small.set([normal.getX(i) * 127, normal.getY(i) * 127, normal.getZ(i) * 127], i * 4);
+    for (let i = 0; i < normal.count; i++) for (let k = 0; k < 3; k++) small[i * 4 + k] = normal.array[i * 3 + k] * 127;
     shape.setAttribute("normal", new THREE.BufferAttribute(small, 4, true));
     // Square roots keep dark colours apart; the material squares them again
-    shape.setAttribute("paint", new THREE.BufferAttribute(Uint8Array.from(paint.array, (v) => Math.round(Math.sqrt(v) * 255)), 4, true));
+    const colours = new Uint8Array(paint.array.length);
+    for (let i = 0; i < colours.length; i++) colours[i] = Math.round(Math.sqrt(paint.array[i]) * 255);
+    shape.setAttribute("paint", new THREE.BufferAttribute(colours, 4, true));
     return shape;
   }
 

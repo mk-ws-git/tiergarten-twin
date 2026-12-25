@@ -355,6 +355,25 @@ def looks(buildings: list[dict]) -> None:
                 building["look"] = int(owner[nearest[np.argmin(away)]])
 
 
+def squeeze(columns: np.ndarray) -> str:
+    """Whole numbers as text that a web server can compress well.
+
+    Each column holds the steps from one number to the next, because neighbours are alike. A step
+    is moved to 0, -1, 1, -2, 2 ... as 0, 1, 2, 3, 4 ..., so that its upper bytes are mostly zero,
+    and equal bytes stand together: first all lowest bytes, last all highest.
+    """
+    steps = np.diff(columns.astype("<i4"), axis=0, prepend=0)
+    whole = ((steps << 1) ^ (steps >> 31)).astype("<u4")
+    return base64.b64encode(whole.T.copy().view("u1").reshape(-1, 4).T.tobytes()).decode()
+
+
+def unsqueeze(text: str, columns: int) -> np.ndarray:
+    """Read what `squeeze` wrote, one row per entry."""
+    whole = np.frombuffer(base64.b64decode(text), "u1").reshape(4, -1).T.copy().view("<u4")
+    steps = (whole >> 1).astype("<i4") ^ -(whole & 1).astype("<i4")
+    return steps.reshape(columns, -1).T.cumsum(axis=0)
+
+
 def pack(buildings: list[dict], origin: tuple[float, float]) -> dict:
     """One vertex list and one index for all buildings.
 
@@ -390,13 +409,10 @@ def pack(buildings: list[dict], origin: tuple[float, float]) -> dict:
     if np.abs(points).max() > 32767:
         raise RuntimeError("Building coordinates do not fit the 16 bit format")
 
-    def text(array: np.ndarray, kind: str) -> str:
-        return base64.b64encode(array.astype(kind).tobytes()).decode()
-
     return {
         "step_m": STEP_M,
-        "vertices": text(points, "<i2"),
-        "triangles": text(index, "<u4"),
+        "vertices": squeeze(points),
+        "triangles": squeeze(index.reshape(-1, 1)),
         "buildings": records,
     }
 
@@ -429,7 +445,7 @@ def build(
     looks(kept)
     packed = pack(kept, origin)
     text = json.dumps(packed, separators=(",", ":"), ensure_ascii=False)
-    (web / "buildings_3d.json").write_text(text, encoding="utf-8")
+    (web / "city_model.json").write_text(text, encoding="utf-8")
     heights = [record[1] for record in packed["buildings"]]
     if not kept or max(heights) > 250:
         raise SystemExit("Data check failed:\n- building heights look wrong")

@@ -144,7 +144,7 @@ def test_terrain_grid_slope_and_encoding() -> None:
     assert grid[0, -1] == pytest.approx(31.95) and grid[0, 0] == pytest.approx(30.05)
     assert terrain.slope_percent(grid, 5) == pytest.approx(10, abs=0.01)
     r, g, b = terrain.encode_terrarium(grid).astype(float)
-    assert (r * 256 + g + b / 256 - 32768) == pytest.approx(grid, abs=0.01)
+    assert (r * 256 + g + b / 256 - 32768) == pytest.approx(grid, abs=1 / 64)
 
 
 def test_canopy_counts_missing_cells_as_no_vegetation() -> None:

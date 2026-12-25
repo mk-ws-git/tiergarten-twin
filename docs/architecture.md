@@ -7,7 +7,7 @@
 | Python (GeoPandas, Shapely, Rasterio, Numba) | The pipeline: download, clip, check, analyse, export |
 | QGIS | Checking by eye, beside the code. Open `data/processed/tiergarten.gpkg` |
 | MapLibre GL JS | The flat map, the terrain and the camera. Free, and needs no account |
-| Three.js, inside MapLibre | Buildings, trees, monuments, sun shadows and the walk. Loaded only when the 3D view opens |
+| Three.js, inside MapLibre | Buildings, trees, monuments, sun shadows and the walk. Loaded with the 3D view, which is the first one |
 | React | Menu, panels and the state of the app |
 
 **Why not CesiumJS?** The park is small and flat, so a globe gains little. MapLibre's style rules suit the design, and Three.js draws
@@ -51,6 +51,8 @@ publishes `main` on GitHub Pages. The browser asks the live services itself, so 
 
 ## Decisions worth understanding
 
+- **The first view loads only what it shows.** The 3D scene and the flat map load side by side and share their files. Layers that
+  are hidden at first are listed in `ON_DEMAND` in `web/src/map/layers.ts` and load when someone switches them on.
 - **Two coordinate systems.** Measuring happens in EPSG:25833, where one unit is one
   metre. Only the exported web files use longitude and latitude.
 - **Raw data is never edited.** Every result can be rebuilt with one command.

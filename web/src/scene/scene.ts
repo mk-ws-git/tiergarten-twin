@@ -6,7 +6,7 @@
 import type { FeatureCollection, Point } from "geojson";
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibre } from "maplibre-gl";
 import * as THREE from "three";
-import { read } from "../data/data.ts";
+import { load, read } from "../data/data.ts";
 import { aimLikePhoto, type PhotoView } from "../history/photos.ts";
 import type { Moving } from "../live/liveLayer.ts";
 import { groundOn, leavesOn } from "../live/seasons.ts";
@@ -61,6 +61,10 @@ const RAD = Math.PI / 180;
 
 export interface Light { elevation: number; azimuth: number; cloud: number }
 
+/** Files that the scene, the walk and the map share, so they are kept. */
+const OUTLINES = ["boundary", "vegetation", "water", "context_water"];
+/** Lets the page answer taps between two long pieces of work. */
+const breath = () => new Promise<void>((resolve) => { setTimeout(resolve); });
 const phone = () => Math.min(window.innerWidth, window.innerHeight) < 600;
 const noise = (n: number) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 const ramp = (x: number, from: number, to: number) => Math.min(1, Math.max(0, (x - from) / (to - from)));
@@ -120,35 +124,44 @@ export class ParkScene implements CustomLayerInterface {
 
   /** Downloads and builds everything. Call once, before adding the layer. */
   async prepare(): Promise<void> {
-    const [scene, buildings, trees, furniture, lamps, flowers, railway, tracks, busStops, ...covers] = await Promise.all([
-      read<SceneFile>("scene.json"), read<BuildingFile>("buildings_3d.json"),
-      read<Collection>("trees.json"), read<Collection>("furniture.json"), read<Lamps>("lamps.json"), read<FlowerFile>("flower_beds.json"),
-      read<RailwayFile>("railway.json"), read<TrackFile>("rail_tracks.json"), read<BusStops>("bus_stops.json"),
-      ...["boundary", "vegetation", "water", "context_water"].map((name) => read<Shapes>(`${name}.json`)),
+    // The buildings are the largest file by far, so everything else is built while they are on their way
+    const model = read<BuildingFile>("city_model.json");
+    model.catch(() => {});   // a failure counts where it is awaited below
+    const others = Promise.all([
+      read<SceneFile>("scene.json"), load<Collection>("trees.json"), load<Collection>("furniture.json"), load<Lamps>("lamps.json"),
+      load<FlowerFile>("flower_beds.json"), read<RailwayFile>("railway.json"), load<TrackFile>("rail_tracks.json"), load<BusStops>("bus_stops.json"),
+      ...OUTLINES.map((name) => load<Shapes>(`${name}.json`)),
     ]);
+    others.catch(() => {});
+    this.addLights();
+    this.addMonuments();
+    const [scene, trees, furniture, lamps, flowers, railway, tracks, busStops, ...covers] = await others;
     const { origin, east, north, up } = scene.placement;
     this.place.set(east[0], north[0], 0, origin[0], east[1], north[1], 0, origin[1], 0, 0, up, 0, 0, 0, 0, 1);
     this.inverse.copy(this.place).invert();
     const local = this.local;
     this.trees = trees.features;
     this.furniture = furniture.features;
-    this.records = buildings.buildings;
-    this.addLights();
     this.railway = new RailwayModel(railway, tracks, local, this.uniforms.night);
     this.scene.add(this.railway.group);
-    this.addBuildings(buildings, railway.replaces);
+    await breath();
     this.addTrees(scene, local);
-    this.addMonuments();
+    await breath();
     this.busStops = buildBusStops(busStops, local);
     this.scene.add(this.vehicles.group, this.busStops);
     this.flowers = new FlowerBeds(flowers, local, phone());
     this.flowers.setDay(this.day);
     this.scene.add(this.flowers.group);
+    await breath();
     this.addGrounds(covers);
+    await breath();
     this.lamps = new LampPosts(lamps, local, (spot) => this.railway.railway.covers(spot, 0.5));
     this.scene.add(this.lamps.group);
     this.heaven.mesh.visible = false;
     this.scene.add(this.heaven.mesh);
+    const buildings = await model;
+    this.records = buildings.buildings;
+    this.addBuildings(buildings, railway.replaces);
   }
 
   /** Metres east and north of the origin for a longitude and latitude. */
@@ -162,12 +175,12 @@ export class ParkScene implements CustomLayerInterface {
     return [(at.x - 0.5) * 360, Math.atan(Math.sinh((0.5 - at.y) * 2 * Math.PI)) / RAD];
   }
 
-  /** Loads the ground for walking. The map has these files already, so the browser takes them from its cache. */
+  /** Loads the ground for walking. The map has these files already, so they are at hand or in the browser's cache. */
   async prepareWalk(): Promise<WalkWorld> {
     const names = { boundary: "boundary", vegetation: "vegetation", water: "water", paths: "paths",
       roads: "context_roads", buildings: "context_buildings", streams: "context_water", green: "context_green" };
     const files = Object.fromEntries(await Promise.all(Object.entries(names)
-      .map(async ([key, name]) => [key, await read<Shapes>(`${name}.json`)]))) as unknown as GroundFiles;
+      .map(async ([key, name]) => [key, await (OUTLINES.includes(name) ? load : read)<Shapes>(`${name}.json`)]))) as unknown as GroundFiles;
     // A monument's own columns and walls stop the walker, so its mapped outline goes: the gate is open
     files.buildings = { ...files.buildings, features: files.buildings.features.filter(({ geometry }) => {
       const outline = geometry.type === "Polygon" ? geometry.coordinates[0] : geometry.type === "MultiPolygon" ? geometry.coordinates[0][0] : [];

@@ -70,8 +70,11 @@ def slope_percent(heights: np.ndarray, cell: int) -> np.ndarray:
 
 
 def encode_terrarium(heights: np.ndarray) -> np.ndarray:
-    """Pack heights into red, green and blue, the format the browser map reads."""
-    value = np.nan_to_num(heights, nan=0) + 32768
+    """Pack heights into red, green and blue, the format the browser map reads.
+
+    Steps of 3 cm are finer than the shading can show, and they halve the size of the files.
+    """
+    value = np.round((np.nan_to_num(heights, nan=0) + 32768) * 32) / 32
     return np.stack([value // 256, value % 256, (value % 1) * 256]).astype("uint8")
 
 
@@ -103,8 +106,8 @@ def web_tiles(
                     resampling=Resampling.average,
                 )
                 # Outside the downloaded area the ground is drawn flat at the median height
-                rasters.write_png(
-                    folder / str(zoom) / str(tx) / f"{ty}.png",
+                rasters.write_picture(
+                    folder / str(zoom) / str(tx) / f"{ty}.webp",
                     encode_terrarium(np.where(np.isnan(out), fill, out)),
                 )
     return list(bbox)

@@ -38,7 +38,7 @@ test("the five passages of the gate are open and its piers are not", () => {
 });
 
 test("the replaced blocks exist in the city model", () => {
-  const { buildings } = JSON.parse(readFileSync(new URL("../public/data/buildings_3d.json", import.meta.url), "utf8"));
+  const { buildings } = JSON.parse(readFileSync(new URL("../public/data/city_model.json", import.meta.url), "utf8"));
   const known = new Set(buildings.map(([id]: [string]) => id));
   for (const { name, replaces } of MONUMENTS) for (const id of replaces) assert.ok(known.has(id), `${name}: ${id}`);
 });

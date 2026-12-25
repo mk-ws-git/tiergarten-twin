@@ -5,16 +5,9 @@
  */
 import * as THREE from "three";
 import { LYING, surroundings } from "./cover.ts";
-import { type BuildingFile, KINDS, layOutWalls } from "./walls.ts";
+import { type BuildingFile, KINDS, layOutWalls, unsqueeze } from "./walls.ts";
 
 interface Uniforms { night: { value: number }; chosen: { value: number } }
-
-function bytes(text: string): ArrayBuffer {
-  const raw = atob(text);
-  const out = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out.buffer;
-}
 
 /** Wall colours by kind. Each building takes one by chance. */
 const WALLS: Record<string, string[]> = {
@@ -28,7 +21,7 @@ const WALLS: Record<string, string[]> = {
 const NO_PHOTO = "#8f8a82";
 
 export function buildingsMesh(file: BuildingFile, gone: Set<number>, uniforms: Uniforms): THREE.Mesh {
-  const { corners, walls, index } = layOutWalls(new Int16Array(bytes(file.vertices)), new Uint32Array(bytes(file.triangles)), gone);
+  const { corners, walls, index } = layOutWalls(unsqueeze(file.vertices, 4), unsqueeze(file.triangles, 1), gone);
   const packed = new THREE.InterleavedBuffer(corners, 4);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.InterleavedBufferAttribute(packed, 3, 0));

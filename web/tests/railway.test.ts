@@ -77,7 +77,7 @@ test("streets run through under the bridges and arches stop a walker", () => {
 });
 
 test("each block that is left out exists in the city model", () => {
-  const known = new Set(load("buildings_3d").buildings.map((b: unknown[]) => b[0]));
+  const known = new Set(load("city_model").buildings.map((b: unknown[]) => b[0]));
   assert.ok(file.replaces.length > 30);
   for (const id of file.replaces) assert.ok(known.has(id), id);
 });

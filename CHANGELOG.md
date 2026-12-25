@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1, 25 December 2026
+
+- The 3D view opens in about half the time, and its first view downloads 4.7 MB instead of 10.7 MB. The picture is the same
+- Buildings and terrain heights are packed more tightly, and the 3D scene loads beside the flat map instead of after it
+- Slope, vegetation height, the satellite picture and the city's parcels load when they are switched on
+
 ## 1.0.0, 24 December 2026
 
 First public version, with the code sorted into folders by subject.

@@ -9,18 +9,24 @@ from affine import Affine
 from rasterio.transform import array_bounds, from_bounds
 from rasterio.warp import Resampling, reproject, transform_bounds
 
+# Both keep every pixel as it is, because colours can stand for heights
+FORMATS = {
+    ".png": {"driver": "PNG"},
+    ".webp": {"driver": "WEBP", "lossless": True, "quality": 100, "method": 6},
+}
 
-def write_png(path: Path, pixels: np.ndarray) -> None:
-    """Write pixels as a PNG file."""
+
+def write_picture(path: Path, pixels: np.ndarray) -> None:
+    """Write pixels as a PNG or a lossless WebP file, whichever the path names."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(
         path,
         "w",
-        driver="PNG",
         count=pixels.shape[0],
         height=pixels.shape[1],
         width=pixels.shape[2],
         dtype="uint8",
+        **FORMATS[path.suffix],
     ) as dst:
         dst.write(pixels)
     path.with_name(path.name + ".aux.xml").unlink(missing_ok=True)
@@ -78,6 +84,6 @@ def classified_png(
             pixels[band][hit] = int(colour[1 + 2 * band : 3 + 2 * band], 16)
         pixels[3][hit] = 255
         low = high
-    write_png(path, pixels)
+    write_picture(path, pixels)
     west, south, east, north = transform_bounds("EPSG:3857", "EPSG:4326", *bounds)
     return [[west, north], [east, north], [east, south], [west, south]]

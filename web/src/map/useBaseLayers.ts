@@ -2,7 +2,8 @@
 import type { Map as MapLibre, ExpressionSpecification } from "maplibre-gl";
 import { useEffect } from "react";
 import { type Meta, dataUrl } from "../data/data.ts";
-import { type LayerId, OVERLAYS, type OverlayId, THEME_LAYERS, surfaceColour } from "./layers.ts";
+import { fill } from "./createMap.ts";
+import { type LayerId, ON_DEMAND, OVERLAYS, type OverlayId, THEME_LAYERS, surfaceColour } from "./layers.ts";
 import type { Background } from "./MapView.tsx";
 
 /** A colour on the way from one to another, `share` from 0 to 1. */
@@ -31,6 +32,7 @@ export function useBaseLayers(map: MapLibre | null, { meta, visible, background,
     for (const { file } of meta.rasters.aerial) {
       if (map.getLayer(file)) map.setLayoutProperty(file, "visibility", background === "aerial" ? "visible" : "none");
     }
+    if (background === "satellite") fill(map, "satellite");
     map.setLayoutProperty("satellite", "visibility", background === "satellite" ? "visible" : "none");
     const [park, vegetation, water] = { drawn: [1, 0.92, 1], satellite: [0, 0.3, 0.5], aerial: [0, 0, 0] }[background];
     map.setPaintProperty("park", "fill-opacity", park);
@@ -53,6 +55,9 @@ export function useBaseLayers(map: MapLibre | null, { meta, visible, background,
 
   useEffect(() => {
     if (!map) return;
-    for (const { id } of OVERLAYS) map.setLayoutProperty(id, "visibility", overlays[id] ? "visible" : "none");
+    for (const { id } of OVERLAYS) {
+      if (overlays[id] && id in ON_DEMAND) fill(map, id as keyof typeof ON_DEMAND);
+      map.setLayoutProperty(id, "visibility", overlays[id] ? "visible" : "none");
+    }
   }, [map, overlays]);
 }

@@ -156,6 +156,12 @@ export const OVERLAYS: { id: OverlayId; label: string; visible: boolean }[] = [
   { id: "register_gaps", label: "Woodland without registered trees", visible: false },
 ];
 
+/** Files of layers that are hidden at first. They load when someone switches them on. */
+export const ON_DEMAND = {
+  vegetation_height: "vegetation_height.png", slope: "slope.png", satellite: "sentinel2.png",
+  official_parcels: "official_parcels.json", register_gaps: "register_gaps.json",
+};
+
 /** Drawn from bottom to top. */
 export const MAP_LAYERS = [
   { id: "ground", type: "background", paint: { "background-color": "#ebe7dc" } },

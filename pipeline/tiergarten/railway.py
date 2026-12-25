@@ -10,7 +10,6 @@ begins in the west. Offsets run across it, positive to the north. Heights are me
 scene's flat ground: the rail's height above sea level minus that of the streets around.
 """
 
-import base64
 import json
 import shutil
 from collections.abc import Callable, Sequence
@@ -25,7 +24,7 @@ from rasterio.transform import rowcol
 from shapely.geometry import LineString, Point, Polygon
 from shapely.geometry.base import BaseGeometry
 
-from . import process, settings, terrain
+from . import buildings, process, settings, terrain
 
 Surface = Callable[[np.ndarray], np.ndarray]  # reads heights at scene coordinates
 
@@ -226,9 +225,9 @@ def openings(
 
 def replaced(corridor: Polygon, web: Path) -> list[str]:
     """Return the blocks of the city model that stand mostly on the railway's ground."""
-    model = json.loads((web / "buildings_3d.json").read_text(encoding="utf-8"))
-    corners = np.frombuffer(base64.b64decode(model["vertices"]), "<i2").reshape(-1, 4)
-    triangles = np.frombuffer(base64.b64decode(model["triangles"]), "<u4").reshape(-1, 3)
+    model = json.loads((web / "city_model.json").read_text(encoding="utf-8"))
+    corners = buildings.unsqueeze(model["vertices"], 4)
+    triangles = buildings.unsqueeze(model["triangles"], 1).reshape(-1, 3)
     flat = corners[:, :2] * model["step_m"]
     a, b, c = (flat[triangles[:, k]] for k in range(3))
     area = (
@@ -239,7 +238,7 @@ def replaced(corridor: Polygon, web: Path) -> list[str]:
     )
     shapely.prepare(corridor)
     inside = shapely.contains_xy(corridor, *((a + b + c) / 3).T)
-    number = corners[triangles[:, 0], 3].astype(int) & 0xFFFF
+    number = corners[triangles[:, 0], 3]
     count = len(model["buildings"])
     whole, within = np.bincount(number, area, count), np.bincount(number, area * inside, count)
     return [model["buildings"][i][0] for i in np.flatnonzero((within > 0.6 * whole) & (whole > 0))]

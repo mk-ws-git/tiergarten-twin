@@ -149,7 +149,7 @@ export function MapView({ meta, visible, background, bySurface, overlays, analys
       console.error(event.error);
       setError("Part of the map data could not be loaded. Reload the page to try again.");
     });
-    instance.on("load", () => setMap(instance));
+    instance.on("style.load", () => setMap(instance));   // "load" would also wait for every file of the flat map
 
     const featureAt = (point: { x: number; y: number }) => {
       // In 3D the trees are picked in the scene, not by their dots
@@ -275,7 +275,7 @@ export function MapView({ meta, visible, background, bySurface, overlays, analys
     map.setTerrain(view === "terrain" ? { source: "ground", exaggeration: HEIGHT_FACTOR } : null);
     if (view === "2d" && surveying.current && before === "3d") map.fitBounds(PARK_BOUNDS, { pitch: 0, bearing: 0, padding: 12, duration: 900 });
     // Only the first view is a fixed one. After that, a change of view keeps the place someone was looking at
-    else if (view === "3d" && !before) map.easeTo({ ...overview(), duration: 900 });
+    else if (view === "3d" && !before) map.jumpTo(overview());   // at once, so that only the tiles of this view load
     else if (view === "3d") map.easeTo({ zoom: Math.max(map.getZoom(), 15.2), pitch: 71, duration: 900 });
     else map.easeTo({ pitch: view === "2d" ? 0 : 60, bearing: view === "2d" ? 0 : -18, duration: 900 });
   }, [map, view]);
@@ -336,7 +336,7 @@ export function MapView({ meta, visible, background, bySurface, overlays, analys
 
   // The 3D scene is large, so it loads the first time someone opens the 3D view
   useEffect(() => {
-    if (!map || !wants3d || scene) return;
+    if (!wants3d || scene) return;   // it does not wait for the map, so that both load side by side
     let current = true;
     import("../scene/scene.ts").then(async ({ ParkScene }) => {
       const next = new ParkScene();
@@ -347,7 +347,7 @@ export function MapView({ meta, visible, background, bySurface, overlays, analys
       if (current) setError("The 3D scene could not be loaded. Reload the page to try again.");
     });
     return () => { current = false; };
-  }, [map, scene, wants3d]);
+  }, [scene, wants3d]);
 
   useEffect(() => {
     if (!map || !scene || !wants3d) return;
